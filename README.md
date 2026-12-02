@@ -418,8 +418,15 @@ Como asistente al festival, quiero poder acceder a la plataforma desde diferente
 
 ### 5.1. Diagramas de clases UML
 
-<img width="841" height="1098" alt="Diagrama_clases drawio(2)" src="https://github.com/user-attachments/assets/9a92d904-acab-4e79-8d63-52d09ffb2018" />
+Hemos dividido el diagrame en tres para una comprensión y distribución más sencilla:
+DIAGRAMA 1: ESTRUCTURA Y FINANCIACIÓN
+<img width="692" height="715" alt="D1_Estructura_y_Financiación drawio" src="https://github.com/user-attachments/assets/c0253a4a-2ac9-416c-af8e-234aa2b9a29f" />
 
+DIAGRAMA 2: PROGRAMACIÓN Y CARTELERA
+<img width="502" height="431" alt="D2_Programación_y_cartelera drawio" src="https://github.com/user-attachments/assets/35999fe4-cf0c-40a1-82b7-816e35b4f702" />
+
+DIAGRAMA 3: ENTRADAS Y ACCESOS
+<img width="742" height="1201" alt="D3_Entradas_Accesos drawio" src="https://github.com/user-attachments/assets/20e116eb-284e-4fa8-85fd-3b4962331ecb" />
 
 
 
