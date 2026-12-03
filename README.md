@@ -504,7 +504,7 @@ El recinto Principal tiene un aforo máximo de 1000 personas y actualmente se en
 
 ## 6. Matrices de trazabilidad
 
-| Requisito / Regla | Asistente | Entrada | Recinto | Zona | Restricción: Edad | Restricción: Aforo | TipoEntrada | Comercio | Venta | Festival | Escenario | Artistas | Actuacion | Patrocinador | Patrocinio | RegistroAcceso | TransaccionCashless | Recarga | Relación Asistente–Entrada | Relación Festival–Entrada | Relación Entrada–Zona | Restricción: DNI y email únicos |
+| Requisito / Regla | Asistente | Entrada | Recinto | Zona | Restricción: Edad | Restricción: Aforo | TipoEntrada | Comercio | Venta | Festival | Escenario | Artistas | Actuacion | Patrocinador | Patrocinio | RegistroAcceso | TransaccionCashless | Recarga | Relación Asistente–Entrada | Relación Festival–Entrada | Relación Entrada–Zona | Restricción: DNI y email únicos | Relación Asistente-TransaccionCashless | Relación Venta-Comercio | Relación Comercio-Recinto
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | **R.I.01. Información del festival** | | | X | X | | | | X | | X | X | X | X | | | | | | | | | |
 | **R.I.02. Capacidad y distribución** | | | X | X | | | | X | | | X | | | | | | | | | | | |
