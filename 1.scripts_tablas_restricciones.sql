@@ -46,14 +46,17 @@ CREATE TABLE Escenario (
         REFERENCES Zona(zonaId)
 );
 
-
 CREATE TABLE Festival (
     festivalId INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
     fechaInicio DATE NOT NULL,
     fechaFin DATE NOT NULL,
+    recintoId INT NOT NULL,
     CONSTRAINT chk_festival_fechas
-        CHECK (fechaInicio <= fechaFin)
+        CHECK (fechaInicio <= fechaFin),
+    CONSTRAINT fk_festival_recinto
+        FOREIGN KEY (recintoId)
+        REFERENCES Recinto(recintoId)
 );
 
 CREATE TABLE TipoEntrada (
