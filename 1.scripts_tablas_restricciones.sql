@@ -46,12 +46,24 @@ CREATE TABLE Escenario (
         REFERENCES Zona(zonaId)
 );
 
+
+CREATE TABLE Festival (
+    festivalId INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    fechaInicio DATE NOT NULL,
+    fechaFin DATE NOT NULL,
+    CONSTRAINT chk_festival_fechas
+        CHECK (fechaInicio <= fechaFin)
+);
+
 CREATE TABLE TipoEntrada (
     tipoEntradaId INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
     precio DECIMAL(10,2) NOT NULL,
     stockMaximo INT NOT NULL,
     festivalId INT NOT NULL,
+    CONSTRAINT fk_tipoentrada_festival FOREIGN KEY (festivalId)
+    REFERENCES Festival(festivalId),
     CONSTRAINT chk_tipoentrada_precio CHECK (precio >= 0),
     CONSTRAINT chk_tipoentrada_stock CHECK (stockMaximo >= 0)
 );
@@ -96,3 +108,95 @@ CREATE TABLE RegistroAcceso (
     CONSTRAINT fk_registro_recinto FOREIGN KEY (recintoId)
         REFERENCES Recinto(recintoId)
 );
+
+CREATE TABLE Patrocinador (
+    patrocinadorId INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    telefono VARCHAR(20) NOT NULL
+);
+
+CREATE TABLE Patrocinio (
+    festivalId INT NOT NULL,
+    patrocinadorId INT NOT NULL,
+    aportacionEconomica DECIMAL(10,2) NOT NULL,
+    PRIMARY KEY (festivalId, patrocinadorId),
+    CONSTRAINT fk_patrocinio_festival
+        FOREIGN KEY (festivalId)
+        REFERENCES Festival(festivalId),
+    CONSTRAINT fk_patrocinio_patrocinador
+        FOREIGN KEY (patrocinadorId)
+        REFERENCES Patrocinador(patrocinadorId),
+    CONSTRAINT chk_patrocinio_aportacion
+        CHECK (aportacionEconomica >= 0)
+);
+
+CREATE TABLE Artista (
+    artistaId INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    generoMusical VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE Actuacion (
+    actuacionId INT AUTO_INCREMENT PRIMARY KEY,
+    fecha DATE NOT NULL,
+    horaInicio TIME NOT NULL,
+    horaFin TIME NOT NULL,
+    festivalId INT NOT NULL,
+    escenarioId INT NOT NULL,
+    artistaId INT NOT NULL,
+    CONSTRAINT fk_actuacion_festival
+        FOREIGN KEY (festivalId)
+        REFERENCES Festival(festivalId),
+    CONSTRAINT fk_actuacion_escenario
+        FOREIGN KEY (escenarioId)
+        REFERENCES Escenario(escenarioId),
+    CONSTRAINT fk_actuacion_artista
+        FOREIGN KEY (artistaId)
+        REFERENCES Artista(artistaId),
+    CONSTRAINT chk_actuacion_horas
+        CHECK (horaInicio < horaFin)
+);
+
+CREATE TABLE Comercio (
+    comercioId INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    tipo VARCHAR(50) NOT NULL,
+    recintoId INT NOT NULL,
+    CONSTRAINT fk_comercio_recinto
+        FOREIGN KEY (recintoId)
+        REFERENCES Recinto(recintoId)
+);
+
+CREATE TABLE TransaccionCashless (
+    transaccionId INT AUTO_INCREMENT PRIMARY KEY,
+    fechaHora DATETIME NOT NULL,
+    importe DECIMAL(10,2) NOT NULL,
+    dni VARCHAR(9) NOT NULL,
+    CONSTRAINT fk_transaccion_asistente
+        FOREIGN KEY (dni)
+        REFERENCES Asistente(dni),
+    CONSTRAINT chk_transaccion_importe
+        CHECK (importe > 0)
+);
+
+CREATE TABLE Venta (
+    transaccionId INT PRIMARY KEY,
+    comercioId INT NOT NULL,
+    CONSTRAINT fk_venta_transaccion
+        FOREIGN KEY (transaccionId)
+        REFERENCES TransaccionCashless(transaccionId),
+    CONSTRAINT fk_venta_comercio
+        FOREIGN KEY (comercioId)
+        REFERENCES Comercio(comercioId)
+);
+
+CREATE TABLE Recarga (
+    transaccionId INT PRIMARY KEY,
+    metodoPago VARCHAR(30) NOT NULL,
+    CONSTRAINT fk_recarga_transaccion
+        FOREIGN KEY (transaccionId)
+        REFERENCES TransaccionCashless(transaccionId)
+);
+
+
