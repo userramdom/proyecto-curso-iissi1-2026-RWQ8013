@@ -36,6 +36,10 @@ INSERT INTO `escenario` (`escenarioId`, `nombre`, `capacidad`, `zonaId`) VALUES
 INSERT INTO `recinto` (`recintoId`, `nombre`, `ubicacionRec`, `aforoMax`, `asistentesPresentes`) VALUES
 	(1, 'Recinto Bahía', 'Cádiz', 1500, 0);
 
+-- Volcando datos para la tabla festivales.festival
+INSERT INTO `festival` (`festivalId`, `nombre`, `fechaInicio`, `fechaFin`, `recintoId`) VALUES
+    (1, 'Festival Bahia Sound', '2026-12-10', '2026-12-12', 1);
+
 -- Volcando datos para la tabla festivales.registroacceso: ~2 rows (aproximadamente)
 INSERT INTO `registroacceso` (`registroAccesoId`, `fechaHora`, `tipoMovimiento`, `dni`, `recintoId`) VALUES
 	(1, '2026-12-10 18:00:00', 'ENTRADA', 'DOC001', 1),
@@ -53,9 +57,6 @@ INSERT INTO `tipoentradazona` (`tipoEntradaZonaId`, `tipoEntradaId`, `zonaId`) V
 INSERT INTO `zona` (`zonaId`, `nombreZona`, `capacidad`, `recintoId`) VALUES
 	(1, 'General', 1000, 1);
 
--- Volcando datos para la tabla festivales.festival
-INSERT INTO `festival` (`festivalId`, `nombre`, `fechaInicio`, `fechaFin`, `recintoId`) VALUES
-    (1, 'Festival Bahia Sound', '2026-12-10', '2026-12-12', 1);
 
 -- Volcando datos para la tabla festivales.patrocinador
 INSERT INTO `patrocinador` (`patrocinadorId`, `nombre`, `email`, `telefono`) VALUES
