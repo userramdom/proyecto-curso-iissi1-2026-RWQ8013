@@ -581,6 +581,82 @@ Hemos separado la matriz en dos tablas para que se lea mejor.
 
 - Relaciones obtenidas al aplicar la transformación del modelo conceptual.
 
+Para pasar del modelo conceptual al relacional, hemos convertido las clases en tablas. Después hemos elegido sus claves y añadido las relaciones entre ellas.
+
+Usamos PK para indicar la clave primaria y FK para indicar la clave ajena.
+
+#### Asistente
+
+Asistente(dni, nombre, apellidos, email, edad, codigoPulsera, metodoPago, saldo)
+
+- **PK:** dni.
+- El email también debe ser único.
+- No puede haber dos asistentes con el mismo DNI ni con el mismo email.
+- Los asistentes deben tener al menos 18 años.
+
+#### Recinto
+
+Recinto(recintoId, nombre, ubicacionRec, aforoMax, asistentesPresentes)
+
+- **PK:** recintoId.
+- Añadimos recintoId para identificar cada recinto, ya que puede haber recintos con el mismo nombre.
+- El número de asistentes presentes no puede superar el aforo máximo.
+
+#### Zona
+
+Zona(zonaId, nombreZona, capacidad, recintoId)
+
+- **PK:** zonaId.
+- **FK:** recintoId hace referencia a Recinto(recintoId).
+- Cada zona pertenece a un único recinto y un recinto puede tener varias zonas.
+
+#### Escenario
+
+Escenario(escenarioId, nombre, capacidad, zonaId)
+
+- **PK:** escenarioId.
+- **FK:** zonaId hace referencia a Zona(zonaId).
+- Cada escenario pertenece a una única zona y una zona puede tener cero o varios escenarios.
+
+#### TipoEntrada
+
+TipoEntrada(tipoEntradaId, nombre, precio, stockMaximo, festivalId)
+
+- **PK:** tipoEntradaId.
+- **FK:** festivalId hace referencia a Festival(festivalId).
+- Cada tipo de entrada pertenece a un único festival y un festival ofrece uno o varios tipos de entrada.
+
+#### Entrada
+
+Entrada(codigo, precio, fechaEvento, valida, dni, tipoEntradaId)
+
+- **PK:** codigo.
+- **FK:** dni hace referencia a Asistente(dni).
+- **FK:** tipoEntradaId hace referencia a TipoEntrada(tipoEntradaId).
+- Cada entrada tiene un código único, pertenece a un solo asistente y es de un único tipo.
+- Un asistente puede tener cero o varias entradas.
+- El precio de la entrada es el que pagó el asistente al comprarla.
+
+#### TipoEntradaZona
+
+TipoEntradaZona(tipoEntradaZonaId, tipoEntradaId, zonaId)
+
+- **PK:** tipoEntradaZonaId.
+- **FK:** tipoEntradaId hace referencia a TipoEntrada(tipoEntradaId).
+- **FK:** zonaId hace referencia a Zona(zonaId).
+- La pareja (tipoEntradaId, zonaId) es una clave alternativa, por lo que no puede repetirse.
+- Esta tabla indica a qué zonas permite acceder cada tipo de entrada.
+
+#### RegistroAcceso
+
+RegistroAcceso(registroAccesoId, fechaHora, tipoMovimiento, dni, recintoId)
+
+- **PK:** registroAccesoId.
+- **FK:** dni hace referencia a Asistente(dni).
+- **FK:** recintoId hace referencia a Recinto(recintoId).
+- Cada registro indica qué asistente ha entrado o salido de un recinto y en qué momento.
+- Un asistente y un recinto pueden tener cero o varios registros de acceso.
+
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
 - si se identificaron jerarquías en el MC.
