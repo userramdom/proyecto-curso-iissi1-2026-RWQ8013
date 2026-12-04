@@ -657,9 +657,107 @@ RegistroAcceso(registroAccesoId, fechaHora, tipoMovimiento, dni, recintoId)
 - Cada registro indica qué asistente ha entrado o salido de un recinto y en qué momento.
 - Un asistente y un recinto pueden tener cero o varios registros de acceso.
 
+#### Festival
+
+Festival(festivalId, nombre, fechaInicio, fechaFin)
+
+- **PK:** festivalId.
+- Añadimos festivalId para identificar de forma única cada festival.
+- Los atributos nombre, fechaInicio y fechaFin contienen la información básica del festival.
+- Esta tabla se utiliza también para representar las relaciones del festival con sus actuaciones, tipos de entrada y patrocinios.
+
+#### Artista
+
+Artista(artistaId, nombre, generoMusical)
+
+- **PK:** artistaId.
+- Añadimos artistaId para identificar de forma única a cada artista.
+- Los atributos nombre y generoMusical almacenan su información.
+- Un artista puede realizar varias actuaciones.
+
+#### Actuacion
+
+Actuacion(actuacionId, fecha, horaInicio, horaFin, festivalId, escenarioId, artistaId)
+
+- **PK:** actuacionId.
+- **FK:** festivalId hace referencia a Festival(festivalId).
+- **FK:** escenarioId hace referencia a Escenario(escenarioId).
+- **FK:** artistaId hace referencia a Artista(artistaId).
+- Añadimos actuacionId para identificar de forma única cada actuación.
+- Cada actuación pertenece a un festival, tiene lugar en un escenario y es realizada por un artista.
+- La restricción que impide que un artista tenga actuaciones simultáneas debe respetarse en la programación.
+
+#### Patrocinador
+
+Patrocinador(patrocinadorId, nombre, email, telefono)
+
+- **PK:** patrocinadorId.
+- Añadimos patrocinadorId para identificar de forma única a cada patrocinador.
+- Los atributos nombre, email y telefono almacenan sus datos.
+- Un patrocinador puede participar en el patrocinio de uno o varios festivales.
+
+#### Patrocinio
+
+Patrocinio(festivalId, patrocinadorId, aportacionEconomica)
+
+- **PK:** (festivalId, patrocinadorId).
+- **FK:** festivalId hace referencia a Festival(festivalId).
+- **FK:** patrocinadorId hace referencia a Patrocinador(patrocinadorId).
+- Esta tabla representa la asociación entre los festivales y sus patrocinadores.
+- El atributo aportacionEconomica almacena la cantidad económica aportada por el patrocinador al festival.
+
+#### Comercio
+
+Comercio(comercioId, nombre, tipo, recintoId)
+
+- **PK:** comercioId.
+- **FK:** recintoId hace referencia a Recinto(recintoId).
+- Añadimos comercioId para identificar de forma única cada comercio.
+- Los atributos nombre y tipo almacenan la información del comercio.
+- Cada comercio está asociado al recinto en el que se encuentra.
+
+#### TransaccionCashless
+
+TransaccionCashless(transaccionId, fechaHora, importe, dni)
+
+- **PK:** transaccionId.
+- **FK:** dni hace referencia a Asistente(dni).
+- Añadimos transaccionId para identificar de forma única cada transacción.
+- Los atributos fechaHora e importe almacenan la fecha, hora y cantidad económica de la operación.
+- Cada transacción está asociada al asistente que la realiza.
+- Esta tabla almacena los atributos comunes a las operaciones de tipo Venta y Recarga.
+
+#### Venta
+
+Venta(transaccionId, comercioId)
+
+- **PK:** transaccionId.
+- **FK:** transaccionId hace referencia a TransaccionCashless(transaccionId).
+- **FK:** comercioId hace referencia a Comercio(comercioId).
+- Esta tabla representa las transacciones Cashless correspondientes a las ventas.
+- El atributo comercioId identifica el comercio donde se realiza la venta.
+- Cada venta corresponde a una transacción Cashless.
+
+#### Recarga
+
+Recarga(transaccionId, metodoPago)
+
+- **PK:** transaccionId.
+- **FK:** transaccionId hace referencia a TransaccionCashless(transaccionId).
+- Esta tabla representa las transacciones Cashless correspondientes a las recargas.
+- El atributo metodoPago almacena el método utilizado para realizar la recarga.
+- Cada recarga corresponde a una transacción Cashless.
+
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
-- si se identificaron jerarquías en el MC.
+En el modelo conceptual se ha identificado una jerarquía de generalización formada por la clase general TransaccionCashless y las dos clases especializadas 
+Venta y Recarga. Para transformar esta jerarquía al modelo relacional se ha elegido la estrategia de crear una tabla para la clase general y una tabla 
+independiente para cada una de las clases especializadas. La tabla TransaccionCashless contiene los atributos comunes a todas las transacciones: 
+transaccionId, fechaHora, importe y dni del asistente que realiza la operación. Por otro lado, la tabla Venta contiene la información específica de las 
+operaciones de venta, incluyendo el comercio en el que se realiza cada operación. La tabla Recarga almacena el método de pago utilizado para realizar cada recarga.
+Las tablas Venta y Recarga utilizan transaccionId como clave primaria y, al mismo tiempo, como clave ajena que referencia a la tabla TransaccionCashless. De esta manera, 
+cada registro de una subclase debe corresponder a una transacción previamente registrada en la tabla general. Esta estrategia permite evitar la repetición de los atributos
+comunes y mantener separada la información específica de cada tipo de transacción.
 
 
 ### 8. Matriz de trazabilidad MC/SQL (opcional):
