@@ -53,6 +53,51 @@ INSERT INTO `tipoentradazona` (`tipoEntradaZonaId`, `tipoEntradaId`, `zonaId`) V
 INSERT INTO `zona` (`zonaId`, `nombreZona`, `capacidad`, `recintoId`) VALUES
 	(1, 'General', 1000, 1);
 
+-- Volcando datos para la tabla festivales.festival
+INSERT INTO `festival` (`festivalId`, `nombre`, `fechaInicio`, `fechaFin`, `recintoId`) VALUES
+    (1, 'Festival Bahia Sound', '2026-12-10', '2026-12-12', 1);
+
+-- Volcando datos para la tabla festivales.patrocinador
+INSERT INTO `patrocinador` (`patrocinadorId`, `nombre`, `email`, `telefono`) VALUES
+    (1, 'Bebidas del Sur', 'contacto@bebidasdelsur.com', '600111222'),
+    (2, 'Radio Bahia', 'info@radiobahia.com', '600333444');
+
+-- Volcando datos para la tabla festivales.patrocinio
+INSERT INTO `patrocinio` (`festivalId`, `patrocinadorId`, `aportacionEconomica`) VALUES
+    (1, 1, 5000.00),
+    (1, 2, 2500.00);
+
+-- Volcando datos para la tabla festivales.artista
+INSERT INTO `artista` (`artistaId`, `nombre`, `generoMusical`) VALUES
+    (1, 'Grupo Horizonte', 'Pop'),
+    (2, 'DJ Marina', 'Electronica');
+
+-- Volcando datos para la tabla festivales.actuacion
+INSERT INTO `actuacion` (`actuacionId`, `fecha`, `horaInicio`, `horaFin`, `festivalId`, `escenarioId`, `artistaId`) VALUES
+    (1, '2026-12-10', '20:00:00', '21:30:00', 1, 1, 1),
+    (2, '2026-12-10', '22:00:00', '23:30:00', 1, 1, 2);
+
+-- Volcando datos para la tabla festivales.comercio
+INSERT INTO `comercio` (`comercioId`, `nombre`, `tipo`, `recintoId`) VALUES
+    (1, 'Bar Principal', 'Restauracion', 1),
+    (2, 'Tienda Oficial', 'Merchandising', 1);
+
+-- Volcando datos para la tabla festivales.transaccioncashless
+INSERT INTO `transaccioncashless` (`transaccionId`, `fechaHora`, `importe`, `dni`) VALUES
+    (1, '2026-12-10 20:00:00', 10.00, 'DOC001'),
+    (2, '2026-12-10 19:00:00', 20.00, 'DOC002'),
+    (3, '2026-12-10 21:00:00', 15.00, 'DOC001');
+
+-- Volcando datos para la tabla festivales.venta
+INSERT INTO `venta` (`transaccionId`, `comercioId`) VALUES
+    (1, 1),
+    (3, 2);
+
+-- Volcando datos para la tabla festivales.recarga
+INSERT INTO `recarga` (`transaccionId`, `metodoPago`) VALUES
+    (2, 'Tarjeta');
+
+
 /*!40103 SET TIME_ZONE=IFNULL(@OLD_TIME_ZONE, 'system') */;
 /*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;
 /*!40014 SET FOREIGN_KEY_CHECKS=IFNULL(@OLD_FOREIGN_KEY_CHECKS, 1) */;
