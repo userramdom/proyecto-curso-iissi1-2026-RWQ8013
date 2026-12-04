@@ -421,24 +421,27 @@ Como asistente al festival, quiero poder acceder a la plataforma desde diferente
 Hemos dividido el diagrame en tres para una comprensión y distribución más sencilla:
 
 
-DIAGRAMA 1: ESTRUCTURA Y FINANCIACIÓN
+#### DIAGRAMA 1: ESTRUCTURA Y FINANCIACIÓN
 
 
-<img width="692" height="715" alt="D1_Estructura_y_Financiación drawio" src="https://github.com/user-attachments/assets/c0253a4a-2ac9-416c-af8e-234aa2b9a29f" />
-
-
-
-DIAGRAMA 2: PROGRAMACIÓN Y CARTELERA
-
-
-<img width="502" height="431" alt="D2_Programación_y_cartelera drawio" src="https://github.com/user-attachments/assets/35999fe4-cf0c-40a1-82b7-816e35b4f702" />
+<img width="1384" height="1430" alt="diagrama1" src="https://github.com/user-attachments/assets/2aadce29-59bd-427c-8b3d-4082938106df" />
 
 
 
-DIAGRAMA 3: ENTRADAS Y ACCESOS
+
+#### DIAGRAMA 2: PROGRAMACIÓN Y CARTELERA
 
 
-<img width="742" height="1201" alt="D3_Entradas_Accesos drawio" src="https://github.com/user-attachments/assets/20e116eb-284e-4fa8-85fd-3b4962331ecb" />
+<img width="1004" height="1140" alt="diagrama2" src="https://github.com/user-attachments/assets/f02633b2-cac2-4d5d-a69a-38c74d39b247" />
+
+
+
+
+#### DIAGRAMA 3: ENTRADAS Y ACCESOS
+
+
+<img width="1584" height="2402" alt="diagrama3" src="https://github.com/user-attachments/assets/d260ec61-bcd4-429f-aef6-d14758e8e768" />
+
 
 
 
