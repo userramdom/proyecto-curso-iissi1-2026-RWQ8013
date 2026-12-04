@@ -449,33 +449,35 @@ Hemos dividido el diagrame en tres para una comprensión y distribución más se
 
 ### 5.2. Escenarios de prueba
 
-#### Escenario 1. Entrada asociada a una zona autorizada
+#### Escenario 1. Entrada y acceso a la zona General
 
-Claudia tiene la entrada E001, que permite acceder a la zona General.
+Claudia tiene la entrada E001 de tipo General para el festival Bahía Sound. Este tipo de entrada incluye el acceso a la zona General.
 
-**Qué comprobamos:** que el modelo permite representar a quién pertenece una entrada y qué zona tiene autorizada.
+**Qué comprobamos:** que podemos saber a qué zonas permite acceder una entrada según su tipo.
 
-**Resultado esperado:** la entrada E001 está asociada a Claudia y permite acceder a la zona General.
+**Resultado esperado:** la entrada pertenece a Claudia y, al ser de tipo General, permite acceder a la zona General, como indica R.N.04.
 
 **Requisitos relacionados:** R.I.03, R.I.04 y R.N.04.
 
 **Diagrama de objetos**
 
-<img width="552" height="487" alt="Escenario_1 drawio" src="https://github.com/user-attachments/assets/3ced40b5-6a3d-4176-af6c-28ab9f06786c" />
+<img width="1104" height="1324" alt="escenario1" src="https://github.com/user-attachments/assets/c821af1a-4575-443f-838e-6bc89069fcc7" />
 
-#### Escenario 2. Una misma entrada asignada a dos asistentes
 
-La entrada E001 pertenece a Claudia. Se intenta asignar también a Ana sin quitar su relación con Claudia. El diagrama muestra esta situación no válida.
+#### Escenario 2. Una entrada asignada a dos asistentes
 
-**Qué comprobamos:** que una entrada no puede pertenecer a dos asistentes a la vez.
+La entrada E001 pertenece a Claudia, pero se intenta asignar también a Ana. El diagrama muestra esta situación incorrecta.
 
-**Resultado esperado:** se rechaza la asignación a Ana y la entrada sigue perteneciendo únicamente a Claudia, como establece R.N.11.
+**Qué comprobamos:** que una misma entrada no puede pertenecer a dos asistentes a la vez.
+
+**Resultado esperado:** se rechaza la asignación a Ana y la entrada sigue perteneciendo a Claudia, como indica R.N.11.
 
 **Requisitos relacionados:** R.F.07 y R.N.11.
 
 **Diagrama de objetos**
 
-<img width="761" height="487" alt="escenario 2 entrada drawio" src="https://github.com/user-attachments/assets/a5f70e5e-4125-4fd7-9d77-a59e5084a094" />
+<img width="1604" height="1684" alt="escenario2" src="https://github.com/user-attachments/assets/26885e5f-3f67-4006-a429-d2510f27ae96" />
+
 
 #### Escenario 3. Asistente que no cumple la edad mínima
 
