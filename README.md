@@ -659,7 +659,7 @@ RegistroAcceso(registroAccesoId, fechaHora, tipoMovimiento, dni, recintoId)
 
 #### Festival
 
-Festival(festivalId, nombre, fechaInicio, fechaFin)
+Festival(festivalId, nombre, fechaInicio, fechaFin, recintoid)
 
 - **PK:** festivalId.
 - Añadimos festivalId para identificar de forma única cada festival.
