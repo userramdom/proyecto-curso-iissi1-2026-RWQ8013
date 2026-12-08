@@ -659,12 +659,14 @@ RegistroAcceso(registroAccesoId, fechaHora, tipoMovimiento, dni, recintoId)
 
 #### Festival
 
-Festival(festivalId, nombre, fechaInicio, fechaFin, recintoid)
+Festival(festivalId, nombre, fechaInicio, fechaFin, recintoId)
 
 - **PK:** festivalId.
 - Añadimos festivalId para identificar de forma única cada festival.
 - Los atributos nombre, fechaInicio y fechaFin contienen la información básica del festival.
 - Esta tabla se utiliza también para representar las relaciones del festival con sus actuaciones, tipos de entrada y patrocinios.
+- **FK:** recintoId hace referencia a Recinto(recintoId).
+- Cada festival se celebra en un único recinto.
 
 #### Artista
 
