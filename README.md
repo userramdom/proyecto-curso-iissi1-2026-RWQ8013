@@ -474,19 +474,17 @@ Con este escenario comprobamos las relaciones del diagrama D2: un festival progr
 
 <img width="1404" height="1172" alt="Escenario_Programacion drawio" src="https://github.com/user-attachments/assets/5f61fb38-d080-41c7-91b5-f1dd227de132" />
 
-#### Escenario 3. Asistente que no cumple la edad mínima
+#### Escenario C. Entradas y accesos al recinto
 
-Beatriz tiene 17 años y solicita entrar al festival con una entrada válida, E003. Aunque la entrada esta correctamente registrada, Beatriz no cumple la edad mínima de 18 años establecida para poder asistir al festival.
+Claudia Santamaría Pérez (as1), de 20 años, tiene la entrada E001 (en1), que cuesta 30 euros y es válida para el 10 de diciembre de 2026. La entrada es de tipo General (te1), con un precio de 30 euros y un stock máximo de 1000 entradas. Este tipo pertenece al festival Bahía Sound (f1) y permite acceder a la zona General (z1), con capacidad para 1000 personas.
 
-**Qué comprobamos:** que el sistema no permita el acceso a asistentes que no cumplan la restricción de edad mínima.
+Claudia tiene registrados dos movimientos en el Recinto Bahía (r1): una entrada a las 18:00 (ra1) y una salida a las 23:00 (ra2), ambas el 10 de diciembre. El momento representado es posterior a su salida y, suponiendo que no hay otros asistentes dentro, el número de asistentes presentes es 0. El aforo máximo del recinto es de 1500 personas.
 
-**Resultado esperado:** se rechaza el acceso de Beatriz porque tiene menos de 18 años, aunque disponga de una entrada válida.
+Con este escenario representamos las relaciones de entradas y accesos del diagrama D3. Podemos identificar a quién pertenece la entrada, su tipo, el festival al que corresponde y la zona que permite visitar. También mostramos que un asistente puede tener varios registros de acceso, cada uno asociado a un recinto. Claudia cumple la edad mínima y su entrada está asignada únicamente a ella.
 
-**Requisitos relacionados:** R.I.03 y R.N.02.
+**Diagrama de objetos**
+<img width="1484" height="1498" alt="Escenario_Entradas_Accesos drawio" src="https://github.com/user-attachments/assets/c2d6447e-7a10-4278-8161-14567aeafb61" />
 
-**Diagrama de objetos** 
-
-<img width="491" height="481" alt="Escenario3definitivo1 drawio" src="https://github.com/user-attachments/assets/468be8c2-df7b-4e0b-ba2e-8a54537ffc92" />
 
 #### Escenario 4. Recinto que ha alcanzado el aforo máximo
 
