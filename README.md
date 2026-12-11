@@ -45,22 +45,21 @@ Como personal de control y accesos,
 quiero disponer de un sistema de lectura y validación rápida de entradas y credenciales,
 para reducir las colas en la entrada del recinto y agilizar el flujo de asistentes.
 
-#### R.G.03. Consulta de horarios y mapa en tiempo real
+#### R.G.03. Consulta de horarios y distribución del recinto
 
-Como asistente al festival,
-quiero consultar los horarios actualizados y localización de los escenarios,
-para organizar mi itinerario sin perderme ninguna actuación.
+Como asistente del festival, 
+quiero consultar las fechas, los horarios y los escenarios de las actuaciones, junto con las zonas y los comercios del recinto, 
+para organizar mi visita y conocer los establecimientos disponibles.
 
-#### R.G.04. Gestión de saldo y pagos cashless
+#### R.G.04. Gestión del saldo y pagos cashless
 
-Como asistente al festival, quiero poder recargar saldo digital en mi perfil y realizar pagos mediante el escaneo de mi credencial o pulsera, para comprar comida, bebida y otros productos de forma rápida, sencilla y segura.
-Además, quiero poder consultar en todo momento el saldo disponible y los movimientos realizados para llevar un control de mis gastos durante el evento. De esta manera, podré reducir el tiempo de espera en los puntos de venta, evitar el uso de dinero en efectivo y disfrutar del festival con mayor comodidad, sin tener que preocuparme constantemente por llevar dinero encima.
+Como asistente del festival, quiero consultar y recargar mi saldo cashless, pagar mis compras con ese saldo y consultar mi historial de operaciones, para llevar un control de mis movimientos.
 
-#### R.G.05. Monitorización de aforo y ventas por zona
+Como comerciante, quiero registrar las ventas cashless realizadas en mi comercio, para controlar las operaciones y los ingresos obtenidos.
 
-Como promotor del festival,
-quiero visualizar datos del aforo del recinto en tiempo real y las ventas por zona,
-para garantizar la seguridad, evitar saturaciones y tomar decisiones operativas durante el evento.
+#### R.G.05. Seguimiento del aforo y de las ventas
+
+Como promotor del festival, quiero consultar el número de asistentes presentes y el aforo máximo de cada recinto, junto con las ventas cashless y los ingresos por comercio y recinto, para supervisar la ocupación y la actividad comercial.
 
 ### 3.2. Usuarios del sistema
 
@@ -95,17 +94,17 @@ Se deben aplicar las reglas de negocio R.N.06 y R.N.07.
 
 La restricción que impide que un artista tenga actuaciones incompatibles por solapamiento horario debe recogerse en el modelo conceptual.
 
-#### R.F.03. Gestión de saldo y métodos de pago
+#### R.F.03. Gestión del saldo y pagos cashless
 
-Como asistente del festival, quiero consultar y recargar mi saldo cashless, para poder realizar compras dentro del recinto.
+Como asistente del festival, quiero consultar y recargar mi saldo cashless, indicando el método de pago utilizado en cada recarga, para disponer de saldo para realizar compras dentro del recinto.
 
-También quiero pagar mediante los métodos disponibles, como tarjeta, efectivo o sistema cashless, para comprar comida, bebida y otros productos.
+Como asistente, quiero pagar mis compras con el saldo asociado a mi pulsera, para comprar en los comercios del recinto.
 
-Como asistente, quiero consultar mi historial de recargas y pagos cashless, para llevar un control de mis gastos y comprobar las operaciones realizadas.
+Como asistente, quiero consultar mi historial de recargas y compras cashless, incluyendo la fecha, la hora y el importe de cada operación, para comprobar mis movimientos.
 
-Como comerciante del festival, quiero registrar las compras y sus pagos, para llevar un control de las ventas.
+Como comerciante, quiero registrar las ventas cashless realizadas en mi comercio y el asistente que realiza cada compra, para llevar un control de las ventas.
 
-Se deben aplicar las reglas de negocio R.N.08 y R.N.09 a las operaciones realizadas mediante el sistema cashless.
+Se deben aplicar las reglas de negocio R.N.08 y R.N.09.
 
 #### R.F.04. Control de entrada
 Como personal de control y acceso al festival, quiero disponer de un sistema de identificación y validación de entradas que permita comprobar su validez, la identidad del asistente y los permisos asociados a cada tipo de entrada, para garantizar que únicamente accedan al recinto y a las zonas correspondientes las personas autorizadas.
@@ -136,56 +135,45 @@ Se deben aplicar las reglas de negocio R.N.10 y R.N.11.
 #### R.F.08. Gestión de patrocinadores
 Como promotor del festival, quiero poder registrar, consultar y gestionar los patrocinadores que participan en cada evento, incluyendo sus datos identificativos y sus aportaciones económicas, para mantener organizada la información relacionada con la financiación y colaboración empresarial del festival.
 
-#### R.F.09. Consulta de servicios y distribución del recinto
-Como asistente del festival, quiero consultar la distribución del recinto y la ubicación de los diferentes servicios disponibles, como aseos, puntos de restauración, accesos y zonas de descanso, para orientarme dentro del festival y encontrar fácilmente los servicios que necesite.
+#### R.F.09. Consulta de la distribución y los comercios del recinto
 
-#### R.F.10. Control de ventas y actividad comercial
-Como promotor del festival, quiero consultar las ventas realizadas en los diferentes establecimientos y zonas del recinto, incluyendo los ingresos obtenidos, para supervisar la actividad comercial y realizar un seguimiento económico del evento
+Como asistente del festival, quiero consultar las zonas del recinto, los escenarios de cada zona y los comercios disponibles en el recinto, incluyendo su nombre y tipo, para conocer su distribución y los establecimientos disponibles.
 
+#### R.F.10. Consulta de ventas y actividad comercial
+
+Como promotor, quiero consultar las ventas cashless realizadas en los comercios de cada recinto, incluyendo la fecha, la hora y el importe de cada venta, para supervisar la actividad comercial.
+
+También quiero consultar el total de ingresos por ventas cashless de cada comercio y de cada recinto, para realizar un seguimiento de los ingresos obtenidos.
 
 #### 4.1.1. Requisitos de información
 
-##### R.I.01. Información sobre el festival 
+##### R.I.01. Información sobre el festival
 
-Como asistente al festival.
-quiero saber la siguiente información sobre el festival: 
+Como asistente, quiero consultar la siguiente información:
 
-- Lugar del festival.
-  
-- Los artistas que asistirán al evento.
-  
-- Por dónde debo entrar al evento.
-  
-- Los horarios de cada actuación.
+- Nombre del festival y fechas de inicio y fin.
 
-- Dónde se encuentran los aseos.
+- Nombre y ubicación del recinto donde se celebra.
 
-- Saber qué alimentos y bebidas podré introducir al recinto. 
+- Zonas y escenarios del recinto.
 
-- Las medidas de seguridad que se emplearán durante el evento.
+- Artistas participantes y su género musical.
 
-- Los precios que se ofertan dentro del recinto en referencia a la comida y/o bebida.
+- Fecha, horario y escenario de cada actuación.
 
-- Los distintos escenarios que hay en el recinto.
+##### R.I.02. Información sobre la capacidad y distribución del recinto
 
-- Los tiempos de espera de la cola de acceso.
+Como promotor, quiero consultar la siguiente información:
 
-- El código de vestimenta que tiene el festival.
+- Nombre y ubicación de los recintos.
 
+- Aforo máximo y número de asistentes presentes en cada recinto.
 
-##### R.I.02. Información sobre la capacidad y distribución espacial del recinto
+- Zonas de cada recinto y sus capacidades.
 
-Como promotor del festival 
-quiero saber la siguiente información a la hora de organizar: 
+- Escenarios de cada zona y sus capacidades.
 
-- Aforo de los recintos disponibles para organizar los festivales.
-  
-- Entradas y seguridad necesaria en el recinto 
-
-- Cantidad de escenarios necesarios dentro de cada recinto.
-
-- Disponibilidad de servicios de restauración.
-
+- Comercios de cada recinto y su tipo.
 
 ##### R.I.03. Informacion sobre los asistentes a los festivales  
 
@@ -217,28 +205,40 @@ Como promotor y como personal de control y acceso me gustaría saber:
 - Actualización periódica en tiempo real de cuantas personas van entrando al evento.
 
 
-##### R.I.05. Información sobre los pagos y comercios en el evento  
+##### R.I.05. Información sobre pagos cashless y comercios
 
-Como asistente al evento me gustaría saber:
+Como asistente, quiero consultar:
 
-- Saldo disponible.
+- Mi saldo disponible.
 
-- Historial de recargas y operaciones realizadas. 
+- Mi historial de recargas y compras, con la fecha, la hora y el importe de cada operación.
 
-- Verificación de las transacciones.
+- El método de pago utilizado en cada recarga.
 
+- El comercio en el que he realizado cada compra.
 
-##### R.I.06. Información sobre financiación, presupuesto y patrocinios
+Como comerciante o promotor, quiero consultar:
 
-Como promotor/responsabl financero del festival quiero saber:
+- Nombre y tipo de cada comercio y recinto al que pertenece.
 
-- Datos de patrocinadores.
-
-- Desglose de ingresos. 
-
-- Balance financiero del festial.
-
+- Ventas cashless realizadas en cada comercio.
   
+- Total de ingresos por ventas cashless de cada comercio y recinto.
+
+##### R.I.06. Información sobre patrocinios e ingresos
+
+Como promotor del festival, quiero consultar:
+
+- Nombre, correo electrónico y teléfono de los patrocinadores.
+
+- Festivales patrocinados por cada patrocinador.
+
+- Aportación económica de cada patrocinador a cada festival.
+
+- Total de las aportaciones recibidas por cada festival.
+
+- Importes de las ventas cashless realizadas en los comercios de cada recinto.
+
 #### 4.1.2. Reglas de negocio
 ##### R.N.01. Datos únicos de los asistentes
 
@@ -328,13 +328,14 @@ Cada vez que un asistente realice una recarga o un pago mediante el sistema cash
 - Las recargas y los pagos realizados quedarán registrados en el historial de operaciones del asistente.
 
 ##### R.N.10. Disponibilidad de entradas
-Cada entrada que se oferte para un festival debe tener un número limitado de unidades disponibles. El sistema no permitirá realizar compras cuando se haya alcanzado el límite de entradas establecido para ese tipo de entrada.
+
+El número de entradas vendidas de cada tipo no puede superar su stock máximo. Antes de registrar una compra, se debe comprobar que quedan unidades disponibles de ese tipo.
 
 **Pruebas de aceptación**
-- Si quedan entradas disponibles de un determinado tipo, el sistema permitirá realizar la compra.
-- Si se han agotado las entradas de un determinado tipo, el sistema no permitirá realizar nuevas compras de ese tipo.
-- Cuando se realice una compra correctamente, se actualizará el número de entradas disponibles.
-- Si se cancela una compra antes de confirmarse, las unidades reservadas volverán a estar disponibles.
+
+- Si el número de entradas vendidas de un tipo es inferior a su stock máximo, se permite registrar una nueva compra.
+- Si se ha alcanzado el stock máximo de ese tipo, se rechaza la compra.
+- Las unidades disponibles se calculan restando al stock máximo el número de entradas vendidas de ese tipo.
 
 ##### R.N.11. Compra única y asignación de entradas
 Cada entrada comprada debe quedar asociada a un único asistente y a un festival determinado. El sistema debe generar un identificador único para cada entrada, evitando que una misma entrada pueda asignarse a varios asistentes.
@@ -347,50 +348,50 @@ Cada entrada comprada debe quedar asociada a un único asistente y a un festival
 
 ### 4.2. Mapa de historias de usuario (opcional)
 
-En este mapa hemos agrupado las historias de usuario según los cinco objetivos generales del proyecto. Para cada objetivo indicamos los requisitos funcionales relacionados y las acciones que necesita realizar cada usuario.
+Hemos agrupado las historias de usuario según los cinco objetivos generales del proyecto. Para cada objetivo indicamos los requisitos funcionales relacionados y las acciones de los usuarios.
 
-La tabla resume esa relación y debajo se explican las historias con más detalle. Algunos requisitos aparecen en varios objetivos porque ayudan a cumplir más de uno.
-
-| Nivel | Organización de festivales | Entradas y accesos | Información y orientación | Saldo y pagos | Seguimiento del festival |
-|---|---|---|---|---|---|
-| **Objetivo general** | R.G.01. Gestión centralizada de los eventos y su programación. | R.G.02. Agilización del acceso. | R.G.03. Consulta de horarios y mapa en tiempo real. | R.G.04. Gestión de saldo y pagos cashless. | R.G.05. Monitorización de aforo y ventas por zona. |
-| **Requisitos funcionales** | R.F.02: organización del festival. R.F.05: consulta de participación de artistas. R.F.06: consulta de programación. R.F.08: gestión de patrocinadores. | R.F.01: registro de asistentes. R.F.07: compra de entradas. R.F.04: control de entrada. | R.F.06: consulta de programación. R.F.09: consulta de servicios y distribución del recinto. | R.F.03: gestión de saldo y métodos de pago. | R.F.02: organización y control de capacidades del festival. R.F.10: consulta de ventas y actividad comercial. |
-| **Historias de usuario** | Consultar recintos; organizar escenarios y zonas; consultar los artistas y sus actuaciones; consultar la programación; gestionar patrocinadores y sus aportaciones. | Registrarse; consultar tipos, precios y disponibilidad de entradas; comprar una entrada; validar entradas; registrar entradas y salidas. | Consultar horarios y escenarios; localizar accesos, aseos, restauración y zonas de descanso. | Consultar saldo; recargar saldo; realizar pagos; registrar compras; consultar el historial de operaciones. | Consultar la ocupación del recinto y las ventas e ingresos por establecimiento y zona. |
+| Objetivo general | Requisitos funcionales | Acciones de los usuarios |
+|---|---|---|
+| R.G.01. Gestión centralizada de los eventos y su programación | R.F.02, R.F.05, R.F.06 y R.F.08 | Organizar festivales, recintos, zonas y escenarios; consultar artistas y actuaciones; gestionar patrocinadores y aportaciones. |
+| R.G.02. Agilización del acceso | R.F.01, R.F.04 y R.F.07 | Registrarse; consultar y comprar entradas; validar el acceso; registrar entradas y salidas. |
+| R.G.03. Consulta de horarios y distribución del recinto | R.F.06 y R.F.09 | Consultar la programación, las zonas, los escenarios y los comercios del recinto. |
+| R.G.04. Gestión del saldo y pagos cashless | R.F.03 | Consultar y recargar el saldo; pagar compras; registrar ventas; consultar el historial de operaciones. |
+| R.G.05. Seguimiento del aforo y de las ventas | R.F.02 y R.F.10 | Consultar la ocupación de los recintos y las ventas e ingresos por comercio y recinto. |
 
 #### Historias de cada objetivo
 
 ##### R.G.01. Organización de festivales
 
-- **R.F.02:** Como promotor, quiero consultar los recintos y organizar los escenarios y zonas de cada festival, para preparar su distribución.
-- **R.F.05:** Como promotor, quiero consultar qué artistas participan en un festival y cuántas actuaciones tiene cada uno, para conocer su participación.
-- **R.F.06:** Como promotor, quiero consultar la programación con los artistas, horarios y escenarios, para supervisar las actuaciones.
-- **R.F.08:** Como promotor, quiero gestionar los datos y las aportaciones de los patrocinadores, para organizar la financiación del festival.
+- **R.F.02:** Como promotor, quiero organizar los festivales, sus recintos, zonas y escenarios, para mantener organizada la información de cada evento.
+- **R.F.05:** Como promotor, quiero consultar qué artistas participan en cada festival y cuántas actuaciones realiza cada uno, para conocer su participación.
+- **R.F.06:** Como promotor, quiero consultar los artistas, fechas, horarios y escenarios de las actuaciones, para supervisar la programación.
+- **R.F.08:** Como promotor, quiero gestionar los patrocinadores y sus aportaciones a cada festival, para llevar un control de los patrocinios.
 
 ##### R.G.02. Entradas y accesos
 
 - **R.F.01:** Como asistente, quiero registrarme con mis datos personales, para poder comprar entradas y quedar identificado.
-- **R.F.07:** Como asistente, quiero consultar los tipos de entrada disponibles, sus precios y las zonas que incluyen, para elegir cuál comprar.
-- **R.F.07:** Como asistente, quiero comprar una entrada que quede asociada a mi cuenta y al festival, para poder asistir.
-- **R.F.04:** Como personal de control y acceso, quiero comprobar la entrada, la identidad del asistente y las zonas a las que puede acceder, para autorizar su acceso.
-- **R.F.04:** Como personal de control y acceso, quiero registrar las entradas y salidas, para mantener actualizada la información de quién está dentro del recinto.
+- **R.F.07:** Como asistente, quiero consultar los tipos de entrada, sus precios, su disponibilidad y las zonas que incluyen, para elegir una entrada.
+- **R.F.07:** Como asistente, quiero comprar una entrada asociada a mi cuenta y al festival correspondiente, para poder asistir.
+- **R.F.04:** Como personal de control y acceso, quiero comprobar la validez de la entrada, la identidad del asistente y las zonas autorizadas, para controlar el acceso.
+- **R.F.04:** Como personal de control y acceso, quiero registrar las entradas y salidas, para mantener actualizado el número de asistentes presentes.
 
-##### R.G.03. Información y orientación
+##### R.G.03. Información sobre la programación y el recinto
 
-- **R.F.06:** Como asistente, quiero consultar los horarios y escenarios de las actuaciones, para organizar los conciertos que quiero ver.
-- **R.F.09:** Como asistente, quiero localizar los accesos y servicios del recinto, para orientarme y encontrar lo que necesito.
+- **R.F.06:** Como asistente, quiero consultar las fechas, los horarios y los escenarios de las actuaciones, para organizar mi visita.
+- **R.F.09:** Como asistente, quiero consultar las zonas, los escenarios y los comercios del recinto, para conocer su distribución y los establecimientos disponibles.
 
-##### R.G.04. Saldo y pagos
+##### R.G.04. Saldo y pagos cashless
 
-- **R.F.03:** Como asistente, quiero consultar mi saldo disponible, para saber cuánto puedo gastar.
-- **R.F.03:** Como asistente, quiero recargar mi saldo cashless, para poder realizar compras dentro del recinto.
-- **R.F.03:** Como asistente, quiero pagar con los métodos disponibles, para comprar comida, bebida u otros productos.
-- **R.F.03:** Como comerciante, quiero registrar las compras y sus pagos, para llevar un control de las ventas.
-- **R.F.03:** Como asistente, quiero consultar mi historial de recargas y pagos, para comprobar mis operaciones.
+- **R.F.03:** Como asistente, quiero consultar mi saldo, para saber cuánto tengo disponible.
+- **R.F.03:** Como asistente, quiero recargar mi saldo indicando el método de pago utilizado, para poder realizar compras.
+- **R.F.03:** Como asistente, quiero pagar mis compras con mi saldo cashless, para comprar en los comercios del recinto.
+- **R.F.03:** Como comerciante, quiero registrar las ventas cashless de mi comercio, para llevar un control de las ventas.
+- **R.F.03:** Como asistente, quiero consultar mi historial de recargas y compras, para comprobar mis operaciones.
 
-##### R.G.05. Seguimiento del festival
+##### R.G.05. Seguimiento del aforo y de las ventas
 
-- **R.F.02:** Como promotor, quiero consultar cuántos asistentes hay dentro del recinto y cuál es su capacidad, para controlar su ocupación.
-- **R.F.10:** Como promotor, quiero consultar las ventas y los ingresos por establecimiento y zona, para hacer un seguimiento de la actividad comercial.
+- **R.F.02:** Como promotor, quiero consultar el número de asistentes presentes y el aforo máximo de cada recinto, para controlar su ocupación.
+- **R.F.10:** Como promotor, quiero consultar las ventas cashless y los ingresos por comercio y recinto, para supervisar la actividad comercial.
   
 ### 4.3. Requisitos no funcionales (opcional)
 
