@@ -485,20 +485,17 @@ Con este escenario representamos las relaciones de entradas y accesos del diagra
 **Diagrama de objetos**
 <img width="1484" height="1498" alt="Escenario_Entradas_Accesos drawio" src="https://github.com/user-attachments/assets/c2d6447e-7a10-4278-8161-14567aeafb61" />
 
+#### Escenario D. Recargas y pagos en los comercios
 
-#### Escenario 4. Recinto que ha alcanzado el aforo máximo
+Claudia (as1) empieza con un saldo de 0 euros y realiza una recarga de 50 euros con tarjeta el 10 de diciembre de 2026 a las 18:30 (rc1).
 
-El recinto Principal tiene un aforo máximo de 1000 personas y actualmente se encuentran 1000 asistentes en su interior. Jorge tiene una entrada válida e intenta acceder al recinto, pero ya se ha alcanzado el límite permitido.
+Después hace dos compras: una de 10 euros a las 20:00 en Bar Principal (c1), registrada como v1, y otra de 15 euros a las 21:00 en Tienda Oficial (c2), registrada como v2. Ambos comercios están en el Recinto Bahía (r1). Tras estos movimientos, Claudia tiene un saldo de 25 euros: 0 + 50 - 10 - 15 = 25.
 
-**Qué comprobamos:** que el sistema impida la entrada de nuevos asistentes cuando el recinto haya alcanzado su aforo máximo.
+Con este escenario comprobamos las relaciones de pagos del diagrama D3: una asistente puede realizar recargas y compras, cada compra está asociada a un comercio y un recinto puede tener varios comercios. Las recargas y las ventas son tipos de transacción cashless y tienen fecha, hora e importe.
 
-**Resultado esperado:** se rechaza la entrada de Jorge hasta que se registre la salida de otro asistente y vuelva a existir aforo disponible.
+**Diagrama de objetos**
 
-**Requisitos relacionados:** R.I.02 y R.N.06.
-
-**Diagrama de objetos** 
-
-<img width="456" height="587" alt="escenario4 este si drawio" src="https://github.com/user-attachments/assets/1333ed4d-f46d-40a3-af25-a9481dd58c73" />
+<img width="1524" height="1946" alt="Escenario_Pagos drawio" src="https://github.com/user-attachments/assets/bbaa9516-53a9-43cd-a493-031380012b28" />
 
 ## 6. Matrices de trazabilidad
 
