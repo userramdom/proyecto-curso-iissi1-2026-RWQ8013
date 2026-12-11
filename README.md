@@ -501,71 +501,28 @@ Con este escenario comprobamos las relaciones de pagos del diagrama D3: una asis
 
 ## 6. Matrices de trazabilidad
 
-Hemos separado la matriz en dos tablas para que se lea mejor.
+Las siguientes tablas relacionan los requisitos de información y las reglas de negocio con las clases, asociaciones y restricciones del modelo conceptual. Una X indica que el elemento participa en la representación del requisito o de la regla.
 
-### 6.1. Asistentes, entradas y accesos
+### 6.1. Clases y requisitos de información
 
-**Asociaciones de la tabla:**
-
-- **A1:** Asistente–Entrada (Adquiere).
-- **A2:** Festival–TipoEntrada (Ofrece).
-- **A3:** TipoEntrada–Entrada (Clasifica).
-- **A4:** TipoEntrada–Zona (PermiteAccederA).
-
-**Restricciones de la tabla:**
-
-- **C1:** DNI y correo electrónico únicos.
-- **C2:** Edad mínima de 18 años.
-- **C3:** Código de entrada único.
-
-| Requisito / Regla | Asistente | Entrada | TipoEntrada | Zona | Festival | RegistroAcceso | A1 | A2 | A3 | A4 | C1 | C2 | C3 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| R.I.01. Información del festival | | | | X | X | | | | | | | | |
-| R.I.02. Capacidad y distribución | | | | X | | | | | | | | | |
-| R.I.03. Información de asistentes | X | X | X | X | | X | X | | X | X | | | |
-| R.I.04. Entradas y accesos | | X | X | X | X | X | | X | X | X | | | |
-| R.I.05. Pagos y comercios | X | | | | | | | | | | | | |
-| R.I.06. Financiación y patrocinios | | | | | X | | | | | | | | |
-| R.N.01. Datos únicos de asistentes | X | | | | | | | | | | X | | |
-| R.N.02. Edad mínima | X | | | | | | | | | | | X | |
-| R.N.03. Entrada válida | X | X | X | | X | X | X | X | X | | | | |
-| R.N.04. Zonas autorizadas | | X | X | X | | | | | X | X | | | |
-| R.N.05. Entradas y salidas | X | | | | | X | | | | | | | |
-| R.N.06. Control del aforo | | | | | | X | | | | | | | |
-| R.N.07. Participación de artistas | | | | X | X | | | | | | | | |
-| R.N.08. Saldo suficiente | X | | | | | | | | | | | | |
-| R.N.09. Actualización y registro del saldo | X | | | | | | | | | | | | |
-| R.N.10. Disponibilidad de entradas | | X | X | | X | | | X | X | | | | |
-| R.N.11. Asignación única de entradas | X | X | X | | X | | X | X | X | | | | X |
-
-### 6.2. Organización, programación y pagos
-
-**Asociaciones de la tabla:**
-
-- **A5:** Recinto–Zona (SeDivideEn).
-- **A6:** Asistente–RegistroAcceso (Realiza) y Recinto–RegistroAcceso (Registra).
-- **A7:** Festival–Actuacion (Programa), Artista–Actuacion (Realiza) y Escenario–Actuacion (Acoge).
-- **A8:** Asistente–TransaccionCashless (Efectúa), Comercio–Venta (Gestiona) y Recinto–Comercio (DisponeDe).
-
-**Restricciones de la tabla:**
-
-- **C4:** Los asistentes presentes no pueden superar el aforo máximo del recinto.
-- **C5:** Un artista no puede tener actuaciones simultáneas.
-
-| Requisito / Regla | Recinto | Escenario | Artista | Actuacion | Patrocinador | Patrocinio | Comercio | TransaccionCashless | Venta | Recarga | A5 | A6 | A7 | A8 | C4 | C5 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| R.I.01. Información del festival | X | X | X | X | | | X | | | | X | | X | | | |
-| R.I.02. Capacidad y distribución | X | X | | | | | X | | | | X | | | X | | |
-| R.I.03. Información de asistentes | X | | | | | | | | | | | X | | | | |
-| R.I.04. Entradas y accesos | X | | | | | | | | | | | X | | | | |
-| R.I.05. Pagos y comercios | X | | | | | | X | X | X | X | | | | X | | |
-| R.I.06. Financiación y patrocinios | X | | | | X | X | X | X | X | | | | | X | | |
-| R.N.03. Entrada válida | X | | | | | | | | | | | X | | | | |
-| R.N.05. Entradas y salidas | X | | | | | | | | | | | X | | | | |
-| R.N.06. Control del aforo | X | | | | | | | | | | | X | | | X | |
-| R.N.07. Participación de artistas | X | X | X | X | | | | | | | X | | X | | | |
-| R.N.08. Saldo suficiente | | | | | | | X | X | X | | | | | X | | |
-| R.N.09. Actualización y registro del saldo | | | | | | | | X | X | X | | | | X | | |
+| Clase | R.I.01 | R.I.02 | R.I.03 | R.I.04 | R.I.05 | R.I.06 |
+|---|---|---|---|---|---|---|
+| Festival | X | | X | X | | X |
+| Recinto | X | X | X | X | X | X |
+| Zona | X | X | X | X | | |
+| Escenario | X | X | | | | |
+| Artista | X | | | | | |
+| Actuacion | X | | | | | |
+| Asistente | | | X | X | X | |
+| TipoEntrada | | | X | X | | |
+| Entrada | | | X | X | | |
+| RegistroAcceso | | | X | X | | |
+| Patrocinador | | | | | | X |
+| Patrocinio | | | | | | X |
+| Comercio | | X | | | X | X |
+| TransaccionCashless | | | X | | X | X |
+| Venta | | | | | X | X |
+| Recarga | | | X | | X | |
 
 -- fin entregable 2 --
 
