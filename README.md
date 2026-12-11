@@ -484,7 +484,8 @@ Claudia tiene registrados dos movimientos en el Recinto Bahía (r1): una entrada
 Con este escenario representamos las relaciones de entradas y accesos del diagrama D3. Podemos identificar a quién pertenece la entrada, su tipo, el festival al que corresponde y la zona que permite visitar. También mostramos que un asistente puede tener varios registros de acceso, cada uno asociado a un recinto. Claudia cumple la edad mínima y su entrada está asignada únicamente a ella.
 
 **Diagrama de objetos**
-<img width="1484" height="1498" alt="Escenario_Entradas_Accesos drawio" src="https://github.com/user-attachments/assets/c2d6447e-7a10-4278-8161-14567aeafb61" />
+<img width="1484" height="1498" alt="Escenario_Entradas_Acceso drawio (1) drawio" src="https://github.com/user-attachments/assets/2851c6ed-7174-4a56-a893-a4c26d22e480" />
+
 
 #### Escenario D. Recargas y pagos en los comercios
 
