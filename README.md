@@ -462,22 +462,17 @@ Con este escenario comprobamos que las relaciones del diagrama D1 permiten repre
 **Diagrama de objetos**
 <img width="1724" height="1494" alt="Escenario_Estructura_Financiacion drawio" src="https://github.com/user-attachments/assets/481e74a2-341e-4701-84ee-804083c81357" />
 
+#### Escenario B. Programación del festival
 
+En el festival Bahía Sound (f1), celebrado del 10 al 12 de diciembre de 2026, el grupo Grupo Horizonte (a1), de género Pop, realiza dos actuaciones en el escenario Principal (e1), que tiene capacidad para 800 personas.
 
-#### Escenario 2. Una entrada asignada a dos asistentes
+La primera actuación (act1) es el 10 de diciembre de 20:00 a 21:30. La segunda (act2) es el 11 de diciembre en el mismo horario.
 
-La entrada E001 pertenece a Claudia, pero se intenta asignar también a Ana. El diagrama muestra esta situación incorrecta.
-
-**Qué comprobamos:** que una misma entrada no puede pertenecer a dos asistentes a la vez.
-
-**Resultado esperado:** se rechaza la asignación a Ana y la entrada sigue perteneciendo a Claudia, como indica R.N.11.
-
-**Requisitos relacionados:** R.F.07 y R.N.11.
+Con este escenario comprobamos las relaciones del diagrama D2: un festival programa varias actuaciones, un escenario puede acoger varias actuaciones y un artista puede actuar más de una vez. Cada actuación está relacionada con un único festival, escenario y artista. Las dos actuaciones no se solapan porque se celebran en días distintos.
 
 **Diagrama de objetos**
 
-<img width="1604" height="1684" alt="escenario2" src="https://github.com/user-attachments/assets/26885e5f-3f67-4006-a429-d2510f27ae96" />
-
+<img width="1404" height="1172" alt="Escenario_Programacion drawio" src="https://github.com/user-attachments/assets/5f61fb38-d080-41c7-91b5-f1dd227de132" />
 
 #### Escenario 3. Asistente que no cumple la edad mínima
 
