@@ -449,19 +449,19 @@ Hemos dividido el diagrame en tres para una comprensión y distribución más se
 
 ### 5.2. Escenarios de prueba
 
-#### Escenario 1. Entrada y acceso a la zona General
+#### Escenario A. Estructura y financiación del festival
 
-Claudia tiene la entrada E001 de tipo General para el festival Bahía Sound. Este tipo de entrada incluye el acceso a la zona General.
+El festival Bahía Sound (f1) se celebra del 10 al 12 de diciembre de 2026 en el Recinto Bahía (r1), en Cádiz. El recinto tiene un aforo máximo de 1500 personas y en este momento no hay ningún asistente dentro.
 
-**Qué comprobamos:** que podemos saber a qué zonas permite acceder una entrada según su tipo.
+Dentro del recinto hay dos zonas: General (z1), con capacidad para 1000 personas, y VIP (z2), con capacidad para 500. En la zona General está el escenario Principal (e1), con capacidad para 800 personas. La zona VIP no tiene escenarios.
 
-**Resultado esperado:** la entrada pertenece a Claudia y, al ser de tipo General, permite acceder a la zona General, como indica R.N.04.
+Bebidas del Sur (p1) patrocina el festival con una aportación de 5000 euros (pt1), mientras que Radio Bahía (p2) aporta 2500 euros (pt2).
 
-**Requisitos relacionados:** R.I.03, R.I.04 y R.N.04.
+Con este escenario comprobamos que las relaciones del diagrama D1 permiten representar un recinto con varias zonas, zonas con y sin escenarios y un festival con varios patrocinadores. También podemos distinguir cuánto aporta cada patrocinador al festival. Se cumple el límite de aforo porque no hay asistentes dentro del recinto.
 
 **Diagrama de objetos**
+<img width="1724" height="1494" alt="Escenario_Estructura_Financiacion drawio" src="https://github.com/user-attachments/assets/481e74a2-341e-4701-84ee-804083c81357" />
 
-<img width="1104" height="1324" alt="escenario1" src="https://github.com/user-attachments/assets/c821af1a-4575-443f-838e-6bc89069fcc7" />
 
 
 #### Escenario 2. Una entrada asignada a dos asistentes
