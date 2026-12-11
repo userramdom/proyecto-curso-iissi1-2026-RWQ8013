@@ -432,16 +432,16 @@ Hemos dividido el diagrame en tres para una comprensión y distribución más se
 
 #### DIAGRAMA 2: PROGRAMACIÓN Y CARTELERA
 
+<img width="1164" height="1224" alt="D2_Programacion_Restricciones drawio" src="https://github.com/user-attachments/assets/0f9f35f2-b2d1-4271-9f4a-f01bf41ccb8a" />
 
-<img width="1004" height="1140" alt="diagrama2" src="https://github.com/user-attachments/assets/f02633b2-cac2-4d5d-a69a-38c74d39b247" />
 
 
 
 
 #### DIAGRAMA 3: ENTRADAS Y ACCESOS
 
+<img width="1604" height="2618" alt="D3_Entradas_Accesos_Restricciones drawio" src="https://github.com/user-attachments/assets/8773fa5c-0ff0-4ab9-8df7-f39011fe53a6" />
 
-<img width="1584" height="2402" alt="diagrama3" src="https://github.com/user-attachments/assets/d260ec61-bcd4-429f-aef6-d14758e8e768" />
 
 
 
