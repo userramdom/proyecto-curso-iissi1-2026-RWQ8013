@@ -22,7 +22,7 @@ El objetivo de este proyecto es diseñar e implementar una base de datos que uni
 
 - Check-in: Proceso de validación de la entrada de un asistente y registro de su acceso al recinto del festival.
 
-- Dashboard: Panel de control que permite a los promotores consultar información del festival, como el aforo y las ventas por zona.
+- Dashboard: Panel de control que permite a los promotores consultar la ocupación de los recintos y las ventas e ingresos por comercio y recinto.
 
 - Frontend: Parte visual del sistema con la que interactúan los usuarios.
 
@@ -70,7 +70,7 @@ Además, debe gestionar la participación de los artistas, organizar sus actuaci
 
 ### ASISTENTES DE LOS FESTIVALES
 
-El asistente al festival necesita disponer de información clara y actualizada sobre la  ubicación de cada concierto y los horarios de las diferentes actuaciones, para poder organizar su tiempo y desplazarse entre los escenarios sin perderse ninguna actuación de su interés. También necesita conocer la localización de las entradas y los distintos accesos al recinto, para facilitar su llegada y evitar posibles confusiones. Además, es importante que pueda consultar los métodos de pago aceptados dentro del festival, como el pago con tarjeta o en efectivo, así como las opciones disponibles para comprar comida, bebida y  otros productos. De esta manera, podrá disfrutar del evento con  mayor comodidad y planificar mejor su experiencia.
+El asistente consulta la programación del festival, incluyendo los artistas, las fechas, los horarios y los escenarios de las actuaciones. También consulta las zonas y los comercios del recinto, los tipos de entrada, sus precios, su disponibilidad y las zonas autorizadas. Puede registrarse, comprar entradas, recargar su saldo cashless, pagar sus compras con ese saldo y consultar su historial de operaciones.
 
 ### PERSONAL DE CONTROL Y ACCESO 
 Gestionar las entradas de los asistentes, control de las entradas/salidas del recinto. 
