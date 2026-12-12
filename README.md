@@ -771,7 +771,7 @@ A continuación se presenta la trazabilidad entre los elementos del Modelo Conce
 | **CONST-05 (`PK/FK` `Patrocinio` → `Festival`, `Patrocinador`)** | X | | | | X | X | | | | |
 | **CONST-06 (`CHECK (fechaFin >= fechaInicio)`)** | X | | | | | | | | | |
 | **CONST-07 (`CHECK (asistentesPresentes >= 0 AND asistentesPresentes <= aforoMax)`)** | | X | | | | | | | | X |
-| **CONST-08 (`CHECK (capacidad > 0)` y `CHECK (aportacionEconomica > 0)`)** | | | X | X | | X | | | | |
+| **CONST-08 (`CHECK (capacidad > 0)` y `CHECK (aportacionEconomica >= 0)`)** | | | X | X | | X | | | | |
 
 ---
 
@@ -813,7 +813,7 @@ A continuación se presenta la trazabilidad entre los elementos del Modelo Conce
 | **CONST-22 (`FK` `TransaccionCashless.dni` → `Asistente.dni`)** | | | X | | X | | | | | |
 | **CONST-23 (`PK/FK` herencia `Recarga` y `Venta` → `TransaccionCashless`)** | | | | | X | X | X | | | |
 | **CONST-24 (`FK` `Venta.comercioId` → `Comercio` y `Comercio.recintoId` → `Recinto`)** | | | | | | | X | X | | |
-| **CONST-25 (`CHECK (precio >= 0)`, `CHECK (stockMaximo > 0)`, `CHECK (importe > 0)`)** | X | X | | | X | | | | | |
+| **CONST-25 (`CHECK (precio >= 0)`, `CHECK (stockMaximo >= 0)`, `CHECK (importe > 0)`)** | X | X | | | X | | | | | |
 
 -- fin entregable 3 --
 
