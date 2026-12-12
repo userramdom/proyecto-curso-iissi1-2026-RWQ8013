@@ -749,6 +749,7 @@ TransaccionCashless guarda los datos comunes: el identificador, la fecha y hora,
 Venta y Recarga usan transaccionId como clave primaria y también como clave ajena a TransaccionCashless. Así, cada venta o recarga debe tener una transacción asociada y no tenemos que repetir los datos comunes en las dos tablas.
 
 
+
 ### 8. Matriz de trazabilidad MC/SQL
 
 A continuación se presenta la trazabilidad entre los elementos del Modelo Conceptual (entidades, asociaciones, jerarquías y restricciones) y su implementación mediante tablas, claves y restricciones declarativas (`PRIMARY KEY`, `FOREIGN KEY`, `UNIQUE`, `CHECK`, `NOT NULL`) definidas en SQL.
@@ -757,17 +758,17 @@ A continuación se presenta la trazabilidad entre los elementos del Modelo Conce
 
 | Elemento SQL \ MC | Festival | Recinto | Zona | Escenario | Patrocinador | Patrocinio (Clase Asoc.) | SeCelebraEn | SeDivideEn | Alberga | R.N. `{asistentesPresentes <= aforoMax}` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Tabla `Festivales`** | X | | | | | | | | | |
-| **Tabla `Recintos`** | | X | | | | | | | | |
-| **Tabla `Zonas`** | | | X | | | | | | | |
-| **Tabla `Escenarios`** | | | | X | | | | | | |
-| **Tabla `Patrocinadores`** | | | | | X | | | | | |
-| **Tabla `Patrocinios`** | | | | | | X | | | | |
-| **CONST-01 (`PK` y `NN` en todas las tablas)** | X | X | X | X | X | X | | | | |
-| **CONST-02 (`FK` `Festivales.idRecinto` → `Recintos`)** | X | X | | | | | X | | | |
-| **CONST-03 (`FK` `Zonas.idRecinto` → `Recintos`)** | | X | X | | | | | X | | |
-| **CONST-04 (`FK` `Escenarios.idZona` → `Zonas`)** | | | X | X | | | | | X | |
-| **CONST-05 (`PK/FK` `Patrocinios` → `Festivales`, `Patrocinadores`)** | X | | | | X | X | | | | |
+| **Tabla `Festival`** | X | | | | | | | | | |
+| **Tabla `Recinto`** | | X | | | | | | | | |
+| **Tabla `Zona`** | | | X | | | | | | | |
+| **Tabla `Escenario`** | | | | X | | | | | | |
+| **Tabla `Patrocinador`** | | | | | X | | | | | |
+| **Tabla `Patrocinio`** | | | | | | X | | | | |
+| **CONST-01 (`PK` y `NN` en todas las tablas del bloque)** | X | X | X | X | X | X | | | | |
+| **CONST-02 (`FK` `Festival.recintoId` → `Recinto`)** | X | X | | | | | X | | | |
+| **CONST-03 (`FK` `Zona.recintoId` → `Recinto`)** | | X | X | | | | | X | | |
+| **CONST-04 (`FK` `Escenario.zonaId` → `Zona`)** | | | X | X | | | | | X | |
+| **CONST-05 (`PK/FK` `Patrocinio` → `Festival`, `Patrocinador`)** | X | | | | X | X | | | | |
 | **CONST-06 (`CHECK (fechaFin >= fechaInicio)`)** | X | | | | | | | | | |
 | **CONST-07 (`CHECK (asistentesPresentes >= 0 AND asistentesPresentes <= aforoMax)`)** | | X | | | | | | | | X |
 | **CONST-08 (`CHECK (capacidad > 0)` y `CHECK (aportacionEconomica > 0)`)** | | | X | X | | X | | | | |
@@ -778,12 +779,12 @@ A continuación se presenta la trazabilidad entre los elementos del Modelo Conce
 
 | Elemento SQL \ MC | Festival | Escenario | Artista | Actuacion | Programa | Acoge | Realiza |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Tabla `Artistas`** | | | X | | | | |
-| **Tabla `Actuaciones`** | | | | X | | | |
-| **CONST-09 (`PK` y `NN` en `Artistas` y `Actuaciones`)** | | | X | X | | | |
-| **CONST-10 (`FK` `Actuaciones.idFestival` → `Festivales`)** | X | | | X | X | | |
-| **CONST-11 (`FK` `Actuaciones.idEscenario` → `Escenarios`)** | | X | | X | | X | |
-| **CONST-12 (`FK` `Actuaciones.idArtista` → `Artistas`)** | | | X | X | | | X |
+| **Tabla `Artista`** | | | X | | | | |
+| **Tabla `Actuacion`** | | | | X | | | |
+| **CONST-09 (`PK` y `NN` en `Artista` y `Actuacion`)** | | | X | X | | | |
+| **CONST-10 (`FK` `Actuacion.festivalId` → `Festival`)** | X | | | X | X | | |
+| **CONST-11 (`FK` `Actuacion.escenarioId` → `Escenario`)** | | X | | X | | X | |
+| **CONST-12 (`FK` `Actuacion.artistaId` → `Artista`)** | | | X | X | | | X |
 | **CONST-13 (`CHECK (horaFin > horaInicio)`)** | | | | X | | | |
 
 ---
@@ -792,26 +793,26 @@ A continuación se presenta la trazabilidad entre los elementos del Modelo Conce
 
 | Elemento SQL \ MC | TipoEntrada | Entrada | Asistente | RegistroAcceso | TransaccionCashless | Recarga | Venta | Comercio | PermiteAccederA (`N:M`) | R.N. `{edad >= 18}` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Tabla `TiposEntrada`** | X | | | | | | | | | |
-| **Tabla `Entradas`** | | X | | | | | | | | |
-| **Tabla `ZonasAutorizadas`** | | | | | | | | | X | |
-| **Tabla `Asistentes`** | | | X | | | | | | | |
-| **Tabla `RegistrosAcceso`** | | | | X | | | | | | |
-| **Tabla `TransaccionesCashless`** | | | | | X | | | | | |
-| **Tabla `Recargas`** | | | | | | X | | | | |
-| **Tabla `Ventas`** | | | | | | | X | | | |
-| **Tabla `Comercios`** | | | | | | | | X | | |
+| **Tabla `TipoEntrada`** | X | | | | | | | | | |
+| **Tabla `Entrada`** | | X | | | | | | | | |
+| **Tabla `TipoEntradaZona`** | | | | | | | | | X | |
+| **Tabla `Asistente`** | | | X | | | | | | | |
+| **Tabla `RegistroAcceso`** | | | | X | | | | | | |
+| **Tabla `TransaccionCashless`** | | | | | X | | | | | |
+| **Tabla `Recarga`** | | | | | | X | | | | |
+| **Tabla `Venta`** | | | | | | | X | | | |
+| **Tabla `Comercio`** | | | | | | | | X | | |
 | **CONST-14 (`PK` y `NN` en las tablas del bloque)** | X | X | X | X | X | X | X | X | X | |
-| **CONST-15 (`UNIQUE` en `dni`, `email`, `codigoPulsera`, `Entradas.codigo`)** | | X | X | | | | | | | |
+| **CONST-15 (`UNIQUE` en `Asistente.email` y clave alternativa `(tipoEntradaId, zonaId)`)** | X | | X | | | | | | X | |
 | **CONST-16 (`CHECK (edad >= 18)`)** | | | X | | | | | | | X |
-| **CONST-17 (`FK` `TiposEntrada.idFestival` → `Festivales`)** | X | | | | | | | | | |
-| **CONST-18 (`FK` `Entradas` → `TiposEntrada` y `Asistentes`)** | X | X | X | | | | | | | |
-| **CONST-19 (`PK/FK` `ZonasAutorizadas` → `Entradas` y `Zonas`)** | | X | | | | | | | X | |
-| **CONST-20 (`FK` `RegistrosAcceso` → `Asistentes` y `Recintos`)** | | | X | X | | | | | | |
+| **CONST-17 (`FK` `TipoEntrada.festivalId` → `Festival`)** | X | | | | | | | | | |
+| **CONST-18 (`FK` `Entrada` → `TipoEntrada` y `Asistente.dni`)** | X | X | X | | | | | | | |
+| **CONST-19 (`FK` `TipoEntradaZona` → `TipoEntrada` y `Zona`)** | X | | | | | | | | X | |
+| **CONST-20 (`FK` `RegistroAcceso` → `Asistente.dni` y `Recinto`)** | | | X | X | | | | | | |
 | **CONST-21 (`CHECK (tipoMovimiento IN ('ENTRADA', 'SALIDA'))`)** | | | | X | | | | | | |
-| **CONST-22 (`FK` `TransaccionesCashless.idAsistente` → `Asistentes`)** | | | X | | X | | | | | |
-| **CONST-23 (`PK/FK` herencia `Recargas` y `Ventas` → `TransaccionesCashless`)** | | | | | X | X | X | | | |
-| **CONST-24 (`FK` `Ventas.idComercio` → `Comercios` y `Comercios.idRecinto` → `Recintos`)** | | | | | | | X | X | | |
+| **CONST-22 (`FK` `TransaccionCashless.dni` → `Asistente.dni`)** | | | X | | X | | | | | |
+| **CONST-23 (`PK/FK` herencia `Recarga` y `Venta` → `TransaccionCashless`)** | | | | | X | X | X | | | |
+| **CONST-24 (`FK` `Venta.comercioId` → `Comercio` y `Comercio.recintoId` → `Recinto`)** | | | | | | | X | X | | |
 | **CONST-25 (`CHECK (precio >= 0)`, `CHECK (stockMaximo > 0)`, `CHECK (importe > 0)`)** | X | X | | | X | | | | | |
 
 -- fin entregable 3 --
