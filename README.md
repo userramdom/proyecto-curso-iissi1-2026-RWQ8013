@@ -465,7 +465,7 @@ Con este escenario comprobamos que las relaciones del diagrama D1 permiten repre
 
 #### Escenario B. Programación del festival
 
-En el festival Bahía Sound (f1), celebrado del 10 al 12 de diciembre de 2026, el grupo Grupo Horizonte (a1), de género Pop, realiza dos actuaciones en el escenario Principal (e1), que tiene capacidad para 800 personas.
+En el festival Bahía Sound (f1), celebrado del 10 al 12 de diciembre de 2026, Grupo Horizonte (a1), un grupo de música pop, realiza dos actuaciones en el escenario Principal (e1), que tiene capacidad para 800 personas.
 
 La primera actuación (act1) es el 10 de diciembre de 20:00 a 21:30. La segunda (act2) es el 11 de diciembre en el mismo horario.
 
@@ -501,88 +501,69 @@ Con este escenario comprobamos las relaciones de pagos del diagrama D3: una asis
 
 ## 6. Matrices de trazabilidad
 
-Hemos dividido la trazabilidad en tres tablas: clases, asociaciones y reglas de negocio. Así podemos comprobar qué elementos del modelo conceptual representan la información y las condiciones que hemos definido en los requisitos.
+Dividimos la matriz según los tres diagramas.
 
-### 6.1. Clases y requisitos de información
+### 6.1. Estructura y financiación — D1
 
-Una X indica que la clase aporta información necesaria para representar o consultar el requisito, directamente o mediante sus relaciones con otras clases.
+- **A1:** SeCelebraEn.
+- **A2:** SeDivideEn.
+- **A3:** Alberga.
+- **A4:** Patrocina, con la clase de asociación Patrocinio.
+- **C1:** Asistentes presentes limitados por el aforo.
 
-| Clase | R.I.01 | R.I.02 | R.I.03 | R.I.04 | R.I.05 | R.I.06 |
-|---|---|---|---|---|---|---|
-| Festival | X | | | X | | X |
-| Recinto | X | X | X | X | X | X |
-| Zona | X | X | X | X | | |
-| Escenario | X | X | | | | |
-| Artista | X | | | | | |
-| Actuacion | X | | | | | |
-| Asistente | | | X | X | X | |
-| TipoEntrada | | | X | X | | |
-| Entrada | | | X | X | | |
-| RegistroAcceso | | | X | X | | |
-| Patrocinador | | | | | | X |
-| Patrocinio | | | | | | X |
-| Comercio | | X | | | X | X |
-| TransaccionCashless | | | X | | X | X |
-| Venta | | | | | X | X |
-| Recarga | | | X | | X | |
+| Requisito / Regla | Festival | Recinto | Zona | Escenario | Patrocinador | Patrocinio | A1 | A2 | A3 | A4 | C1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| R.I.01 | X | X | X | X | | | X | X | X | | |
+| R.I.02 | | X | X | X | | | | X | X | | |
+| R.I.06 | X | X | | | X | X | X | | | X | |
+| R.N.06 | | X | | | | | | | | | X |
+| R.N.07 | X | X | | | | | X | | | | |
 
-Los requisitos de información de la tabla son:
+### 6.2. Programación — D2
 
-- **R.I.01:** Información sobre el festival.
-- **R.I.02:** Información sobre la capacidad y distribución del recinto.
-- **R.I.03:** Información sobre los asistentes a los festivales.
-- **R.I.04:** Información sobre las entradas, sus tipos y sus accesos.
-- **R.I.05:** Información sobre pagos cashless y comercios.
-- **R.I.06:** Información sobre patrocinios e ingresos.
+- **A5:** Programa.
+- **A6:** Acoge.
+- **A7:** Artista–Actuacion (Realiza).
+- **C2:** Un artista no actúa el mismo día en festivales de lugares diferentes.
+- **C3:** Un artista no tiene actuaciones con horarios solapados.
 
-### 6.2. Asociaciones y requisitos de información
+| Requisito / Regla | Festival | Escenario | Artista | Actuacion | A5 | A6 | A7 | C2 | C3 |
+|---|---|---|---|---|---|---|---|---|---|
+| R.I.01 | X | X | X | X | X | X | X | | |
+| R.N.07 | X | | X | X | X | | X | X | |
+| R.F.02 y R.F.05 | X | | X | X | X | | X | X | X |
 
-En esta tabla indicamos qué asociaciones permiten relacionar los datos de cada requisito. Cada asociación tiene un identificador para poder referenciarla también en la tabla de reglas de negocio.
+### 6.3. Entradas, accesos y pagos — D3
 
-| Identificador | Asociación | Requisitos de información relacionados |
-|---|---|---|
-| A1 | Festival–Recinto: SeCelebraEn | R.I.01, R.I.04, R.I.06 |
-| A2 | Recinto–Zona: SeDivideEn | R.I.01, R.I.02 |
-| A3 | Zona–Escenario: Alberga | R.I.01, R.I.02 |
-| A4 | Festival–Patrocinador: Patrocina, con la clase de asociación Patrocinio | R.I.06 |
-| A5 | Festival–Actuacion: Programa | R.I.01 |
-| A6 | Escenario–Actuacion: Acoge | R.I.01 |
-| A7 | Artista–Actuacion: Realiza | R.I.01 |
-| A8 | Festival–TipoEntrada: Ofrece | R.I.04 |
-| A9 | TipoEntrada–Entrada: Clasifica | R.I.03, R.I.04 |
-| A10 | TipoEntrada–Zona: PermiteAccederA | R.I.03, R.I.04 |
-| A11 | Asistente–Entrada: Adquiere | R.I.03, R.I.04 |
-| A12 | Asistente–RegistroAcceso: Realiza | R.I.03, R.I.04 |
-| A13 | Recinto–RegistroAcceso: Registra | R.I.03, R.I.04 |
-| A14 | Asistente–TransaccionCashless: Efectúa | R.I.03, R.I.05 |
-| A15 | Comercio–Venta: Gestiona | R.I.05, R.I.06 |
-| A16 | Recinto–Comercio: DisponeDe | R.I.02, R.I.05, R.I.06 |
+- **E1:** Festival, TipoEntrada, Entrada y Zona; asociaciones Ofrece, Clasifica y PermiteAccederA.
+- **E2:** Asistente y su asociación con Entrada (Adquiere).
+- **E3:** RegistroAcceso y Recinto; asociaciones Realiza y Registra.
+- **E4:** TransaccionCashless, Venta y Recarga; asociación Efectúa y generalización.
+- **E5:** Comercio; asociaciones Gestiona y DisponeDe.
+- **C4:** DNI y email únicos; edad mínima de 18 años.
+- **C5:** Código de entrada único y asignación a un único asistente.
+- **C6:** Entrada válida para el asistente, festival y fecha; zonas autorizadas.
+- **C7:** Movimientos de entrada y salida correctos, actualización de la ocupación y límite de aforo.
+- **C8:** Saldo suficiente, actualización del saldo y registro de operaciones.
+- **C9:** Entradas vendidas limitadas por stockMaximo.
 
-Además de estas asociaciones, el diagrama D3 incluye la generalización de TransaccionCashless en Venta y Recarga. Esta jerarquía permite representar los atributos comunes de las operaciones, fechaHora e importe, y distinguir las compras de las recargas. Se relaciona con R.I.03 y R.I.05 y, en el caso de las ventas, con R.I.06.
-
-Algunas consultas necesitan recorrer varias asociaciones. Por ejemplo, para conocer el festival de una entrada se utilizan A9 y A8. Para obtener los ingresos por ventas de un recinto se utilizan A15 y A16, junto con el importe heredado de TransaccionCashless.
-
-### 6.3. Reglas de negocio y elementos del modelo conceptual
-
-En esta tabla relacionamos cada regla de negocio con las clases, asociaciones y restricciones que intervienen en ella. Las multiplicidades representan las condiciones estructurales y las notas de los diagramas recogen las condiciones adicionales.
-
-| Regla de negocio | Clases relacionadas | Asociaciones relacionadas | Representación en el modelo conceptual |
-|---|---|---|---|
-| R.N.01. Datos únicos de los asistentes | Asistente | No requiere una asociación | Los atributos dni y email tienen restricciones de unicidad en D3. El nombre y los apellidos pueden repetirse. |
-| R.N.02. Edad mínima para registrarse | Asistente | No requiere una asociación | La restricción de D3 establece que edad debe ser mayor o igual que 18. |
-| R.N.03. Entrada válida para el festival | Asistente, Entrada, TipoEntrada, Festival, RegistroAcceso y Recinto | A1, A8, A9, A11, A12 y A13 | La nota de D3 exige una entrada válida del asistente para el festival y la fecha del acceso. Las asociaciones permiten comprobar su propietario, su festival y el recinto del acceso. |
-| R.N.04. Acceso a las zonas autorizadas | Asistente, Entrada, TipoEntrada y Zona | A9, A10 y A11 | PermiteAccederA relaciona cada tipo de entrada con sus zonas autorizadas. La entrada adquirida determina el tipo que tiene el asistente. |
-| R.N.05. Registro de entradas y salidas | Asistente, RegistroAcceso y Recinto | A12 y A13 | La nota de D3 impide entrar estando dentro y salir estando fuera. Cada entrada aceptada aumenta en uno los asistentes presentes y cada salida válida los disminuye en uno. |
-| R.N.06. Control del aforo del recinto | Recinto, Asistente y RegistroAcceso | A12 y A13 | La restricción de aforo limita asistentesPresentes entre 0 y aforoMax. Se combina con la actualización de la ocupación al registrar los movimientos. |
-| R.N.07. Participación de los artistas en diferentes festivales | Artista, Actuacion, Festival y Recinto | A1, A5 y A7 | La nota de D2 impide que un artista actúe el mismo día en festivales celebrados en lugares diferentes. La ubicación se obtiene del recinto asociado al festival en D1. |
-| R.N.08. Saldo suficiente para realizar pagos | Asistente, TransaccionCashless y Venta | A14 | La nota de D3 exige que el saldo previo del asistente sea igual o superior al importe de la compra. Venta hereda el importe de TransaccionCashless. |
-| R.N.09. Actualización del saldo y registro de las operaciones | Asistente, TransaccionCashless, Venta y Recarga | A14 | La jerarquía distingue las ventas de las recargas. La nota de D3 establece que las recargas aumentan el saldo y las ventas lo disminuyen por su importe, dejando registrada la operación. |
-| R.N.10. Disponibilidad de entradas | TipoEntrada y Entrada | A9 | El atributo stockMaximo y la nota de D3 limitan el número de entradas vendidas de cada tipo. La disponibilidad se obtiene restando las vendidas al stock máximo. |
-| R.N.11. Compra única y asignación de entradas | Entrada, Asistente, TipoEntrada y Festival | A8, A9 y A11 | El código de Entrada es único. La multiplicidad de Adquiere asigna cada entrada a un único asistente. Clasifica y Ofrece permiten obtener el único festival al que corresponde. |
-
-D2 incluye también la restricción que impide que un artista tenga actuaciones con horarios solapados, indicada en R.F.02 y R.F.05. Intervienen Artista, Actuacion y la asociación A7. Esta condición es distinta de R.N.07: dos actuaciones pueden tener horarios diferentes y aun así incumplir la regla si son el mismo día en lugares diferentes.
-
-Estas tablas muestran cómo se representan los requisitos en el modelo conceptual. La implementación de las restricciones mediante claves, comprobaciones, procedimientos o triggers se corresponde con el modelo SQL.
+| Requisito / Regla | E1 | E2 | E3 | E4 | E5 | C4 | C5 | C6 | C7 | C8 | C9 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| R.I.02 | | | X | | X | | | | | | |
+| R.I.03 | X | X | X | X | | | | | | | |
+| R.I.04 | X | X | X | | | | | | | | |
+| R.I.05 | | X | X | X | X | | | | | | |
+| R.I.06 | | | X | X | X | | | | | | |
+| R.N.01 | | X | | | | X | | | | | |
+| R.N.02 | | X | | | | X | | | | | |
+| R.N.03 | X | X | X | | | | | X | | | |
+| R.N.04 | X | X | | | | | | X | | | |
+| R.N.05 | | X | X | | | | | | X | | |
+| R.N.06 | | X | X | | | | | | X | | |
+| R.N.08 | | X | | X | | | | | | X | |
+| R.N.09 | | X | | X | | | | | | X | |
+| R.N.10 | X | | | | | | | | | | X |
+| R.N.11 | X | X | | | | | X | | | | |
 
 -- fin entregable 2 --
 
@@ -761,14 +742,11 @@ Recarga(transaccionId, metodoPago)
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
-En el modelo conceptual se ha identificado una jerarquía de generalización formada por la clase general TransaccionCashless y las dos clases especializadas 
-Venta y Recarga. Para transformar esta jerarquía al modelo relacional se ha elegido la estrategia de crear una tabla para la clase general y una tabla 
-independiente para cada una de las clases especializadas. La tabla TransaccionCashless contiene los atributos comunes a todas las transacciones: 
-transaccionId, fechaHora, importe y dni del asistente que realiza la operación. Por otro lado, la tabla Venta contiene la información específica de las 
-operaciones de venta, incluyendo el comercio en el que se realiza cada operación. La tabla Recarga almacena el método de pago utilizado para realizar cada recarga.
-Las tablas Venta y Recarga utilizan transaccionId como clave primaria y, al mismo tiempo, como clave ajena que referencia a la tabla TransaccionCashless. De esta manera, 
-cada registro de una subclase debe corresponder a una transacción previamente registrada en la tabla general. Esta estrategia permite evitar la repetición de los atributos
-comunes y mantener separada la información específica de cada tipo de transacción.
+En el modelo conceptual, Venta y Recarga heredan de TransaccionCashless. Para pasar esta jerarquía a tablas, hemos creado una tabla para la clase general y otra para cada subclase.
+
+TransaccionCashless guarda los datos comunes: el identificador, la fecha y hora, el importe y el asistente que realiza la operación. Venta guarda el comercio de la compra y Recarga guarda el método de pago utilizado.
+
+Venta y Recarga usan transaccionId como clave primaria y también como clave ajena a TransaccionCashless. Así, cada venta o recarga debe tener una transacción asociada y no tenemos que repetir los datos comunes en las dos tablas.
 
 
 ### 8. Matriz de trazabilidad MC/SQL
