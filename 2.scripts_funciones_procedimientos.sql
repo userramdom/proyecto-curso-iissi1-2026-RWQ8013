@@ -115,4 +115,46 @@ BEGIN
     VALUES (p_fecha, p_horaInicio, p_horaFin, p_festivalId, p_escenarioId, p_artistaId);
 END //
 
+
+-- Si el trigger rechaza la venta, se deshace también la transacción
+CREATE OR REPLACE PROCEDURE p_registrarVenta(
+    IN p_dni VARCHAR(9),
+    IN p_comercioId INT,
+    IN p_importe DECIMAL(10,2)
+)
+BEGIN
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        RESIGNAL;
+    END;
+
+    START TRANSACTION;
+    INSERT INTO TransaccionCashless (fechaHora, importe, dni)
+    VALUES (NOW(), p_importe, p_dni);
+    INSERT INTO Venta (transaccionId, comercioId)
+    VALUES (LAST_INSERT_ID(), p_comercioId);
+    COMMIT;
+END //
+
+CREATE OR REPLACE PROCEDURE p_registrarRecarga(
+    IN p_dni VARCHAR(9),
+    IN p_importe DECIMAL(10,2),
+    IN p_metodoPago VARCHAR(30)
+)
+BEGIN
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        RESIGNAL;
+    END;
+
+    START TRANSACTION;
+    INSERT INTO TransaccionCashless (fechaHora, importe, dni)
+    VALUES (NOW(), p_importe, p_dni);
+    INSERT INTO Recarga (transaccionId, metodoPago)
+    VALUES (LAST_INSERT_ID(), p_metodoPago);
+    COMMIT;
+END //
+
 DELIMITER ;
