@@ -43,47 +43,19 @@ END //
 CREATE OR REPLACE PROCEDURE p_registrarAcceso(
     IN p_dni VARCHAR(9),
     IN p_recintoId INT,
-    IN p_tipoMovimiento VARCHAR(10) -- 'ENTRADA' o 'SALIDA'
+    IN p_tipoMovimiento VARCHAR(10)
 )
 BEGIN
-    DECLARE v_tieneEntradaValida INT DEFAULT 0;
-    DECLARE v_plazasLibres INT DEFAULT 0;
-
-    SELECT COUNT(*) INTO v_tieneEntradaValida
-    FROM Entrada e
-    JOIN TipoEntrada te ON e.tipoEntradaId = te.tipoEntradaId
-    JOIN Festival f ON te.festivalId = f.festivalId
-    WHERE e.dni = p_dni 
-      AND f.recintoId = p_recintoId 
-      AND e.valida = TRUE;
-
-    IF v_tieneEntradaValida = 0 THEN
+    IF p_tipoMovimiento IS NULL
+       OR p_tipoMovimiento NOT IN ('ENTRADA', 'SALIDA') THEN
         SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'Error: El asistente no posee una entrada válida para este recinto.';
+        SET MESSAGE_TEXT = 'Use ENTRADA o SALIDA';
     END IF;
 
-    IF p_tipoMovimiento = 'ENTRADA' THEN
-        SET v_plazasLibres = f_plazasDisponiblesRecinto(p_recintoId);
-        IF v_plazasLibres <= 0 THEN
-            SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'Error: Aforo máximo del recinto alcanzado.';
-        END IF;
-
-        UPDATE Recinto 
-        SET asistentesPresentes = asistentesPresentes + 1 
-        WHERE recintoId = p_recintoId;
-
-    ELSEIF p_tipoMovimiento = 'SALIDA' THEN
-        UPDATE Recinto 
-        SET asistentesPresentes = GREATEST(0, asistentesPresentes - 1)
-        WHERE recintoId = p_recintoId;
-    ELSE
-        SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'Error: Tipo de movimiento no válido (use ENTRADA o SALIDA).';
-    END IF;
-
-    INSERT INTO RegistroAcceso (fechaHora, tipoMovimiento, dni, recintoId)
-    VALUES (NOW(), p_tipoMovimiento, p_dni, p_recintoId);
+    INSERT INTO RegistroAcceso
+        (fechaHora, tipoMovimiento, dni, recintoId)
+    VALUES
+        (NOW(), p_tipoMovimiento, p_dni, p_recintoId);
 END //
 
 -- ==========================================================
