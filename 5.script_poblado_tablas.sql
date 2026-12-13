@@ -104,10 +104,6 @@ VALUES
 INSERT INTO Recarga (transaccionId, metodoPago)
 VALUES (4, 'Tarjeta');
 
-UPDATE Asistente
-SET saldo = saldo + 50.00
-WHERE dni = 'DOC001';
-
 -- Recarga de Ana.
 INSERT INTO TransaccionCashless
     (transaccionId, fechaHora, importe, dni)
@@ -116,10 +112,6 @@ VALUES
 
 INSERT INTO Recarga (transaccionId, metodoPago)
 VALUES (2, 'Tarjeta');
-
-UPDATE Asistente
-SET saldo = saldo + 20.00
-WHERE dni = 'DOC002';
 
 -- Primera compra de Claudia.
 INSERT INTO TransaccionCashless
@@ -130,10 +122,6 @@ VALUES
 INSERT INTO Venta (transaccionId, comercioId)
 VALUES (1, 1);
 
-UPDATE Asistente
-SET saldo = saldo - 10.00
-WHERE dni = 'DOC001';
-
 -- Segunda compra de Claudia.
 INSERT INTO TransaccionCashless
     (transaccionId, fechaHora, importe, dni)
@@ -142,10 +130,6 @@ VALUES
 
 INSERT INTO Venta (transaccionId, comercioId)
 VALUES (3, 2);
-
-UPDATE Asistente
-SET saldo = saldo - 15.00
-WHERE dni = 'DOC001';
 
 SELECT dni, nombre, saldo
 FROM Asistente
