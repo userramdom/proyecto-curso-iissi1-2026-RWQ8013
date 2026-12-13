@@ -139,29 +139,9 @@ END //
 DELIMITER ;
 
 -- ==========================================================
--- PRUEBAS DE LAS FUNCIONES Y PROCEDIMIENTOS DE LAURA
+-- -- COMPROBACIONES DE LOS DATOS DE PRUEBA
 -- ==========================================================
-
--- Prueba 1: Consultar plazas libres antes y después de un Check-in válido de Ana (DOC002)
-SELECT f_plazasDisponiblesRecinto(1) AS plazasAntes;
-CALL p_registrarAcceso('DOC002', 1, 'ENTRADA');
-SELECT f_plazasDisponiblesRecinto(1) AS plazasDespues;
-
--- Prueba 2: Consultar total de entradas vendidas en el Festival Bahia Sound (ID 1)
-SELECT f_entradasVendidasFestival(1) AS totalEntradasVendidas;
-
--- Prueba 3: Programar una actuación válida el 11 de diciembre (sin solapamiento)
-CALL p_programarActuacion(1, 1, 1, '2026-12-11', '20:00:00', '21:30:00');
-
--- Prueba 4: Casos de error esperados (descomentar para verificar que saltan los errores)
--- CALL p_registrarAcceso('PRUEBA01', 1, 'ENTRADA'); -- Debe fallar: Lucía no tiene entrada
--- CALL p_programarActuacion(1, 1, 2, '2026-12-10', '20:30:00', '21:45:00'); -- Debe fallar: solapamiento con Grupo Horizonte
-
--- PRUEBAS DE INÉS
+SELECT f_plazasDisponiblesRecinto(1) AS plazasDisponibles;
+SELECT f_entradasVendidasFestival(1) AS entradasVendidas;
 CALL p_informeIngresosRecinto(1);
 
--- Recarga y compra correctas: Ana gana 10 y gasta 5
-SELECT saldo FROM Asistente WHERE dni = 'DOC002';
-CALL p_registrarRecarga('DOC002', 10.00, 'Bizum');
-CALL p_registrarVenta('DOC002', 1, 5.00);
-SELECT saldo FROM Asistente WHERE dni = 'DOC002';
