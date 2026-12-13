@@ -41,6 +41,104 @@ LEFT JOIN Entrada ent ON te.tipoEntradaId = ent.tipoEntradaId
 GROUP BY f.festivalId, te.tipoEntradaId;
 
 -- ==========================================================
+-- PARTE DE INÉS: PAGOS, VENTAS, PATROCINIOS Y CURSOR
+-- ==========================================================
+
+-- C5. Historial cashless de cada asistente
+SELECT a.dni, a.nombre, t.fechaHora,
+       IF(v.transaccionId IS NULL, 'RECARGA', 'COMPRA') AS operacion,
+       t.importe, rc.metodoPago, c.nombre AS comercio, a.saldo AS saldoActual
+FROM TransaccionCashless t
+JOIN Asistente a ON t.dni = a.dni
+LEFT JOIN Venta v ON t.transaccionId = v.transaccionId
+LEFT JOIN Comercio c ON v.comercioId = c.comercioId
+LEFT JOIN Recarga rc ON t.transaccionId = rc.transaccionId
+ORDER BY a.dni, t.fechaHora;
+
+-- C6. Ventas de los comercios de cada recinto
+SELECT r.nombre AS recinto, c.nombre AS comercio, c.tipo,
+       t.fechaHora, t.importe
+FROM Venta v
+JOIN TransaccionCashless t ON v.transaccionId = t.transaccionId
+JOIN Comercio c ON v.comercioId = c.comercioId
+JOIN Recinto r ON c.recintoId = r.recintoId
+ORDER BY r.nombre, t.fechaHora;
+
+-- C7. Ingresos por comercio
+SELECT r.nombre AS recinto, c.nombre AS comercio,
+       COALESCE(SUM(t.importe), 0) AS ingresos
+FROM Comercio c
+JOIN Recinto r ON c.recintoId = r.recintoId
+LEFT JOIN Venta v ON c.comercioId = v.comercioId
+LEFT JOIN TransaccionCashless t ON v.transaccionId = t.transaccionId
+GROUP BY c.comercioId
+ORDER BY ingresos DESC;
+
+-- C8. Ingresos por recinto
+SELECT r.nombre AS recinto, COALESCE(SUM(t.importe), 0) AS ingresos
+FROM Recinto r
+LEFT JOIN Comercio c ON r.recintoId = c.recintoId
+LEFT JOIN Venta v ON c.comercioId = v.comercioId
+LEFT JOIN TransaccionCashless t ON v.transaccionId = t.transaccionId
+GROUP BY r.recintoId;
+
+-- C9. Patrocinadores y aportaciones a cada festival
+SELECT f.nombre AS festival, p.nombre AS patrocinador,
+       p.email, p.telefono, pt.aportacionEconomica
+FROM Patrocinio pt
+JOIN Festival f ON pt.festivalId = f.festivalId
+JOIN Patrocinador p ON pt.patrocinadorId = p.patrocinadorId
+ORDER BY f.nombre, pt.aportacionEconomica DESC;
+
+-- C10. Total de aportaciones por festival
+SELECT f.nombre AS festival,
+       COALESCE(SUM(pt.aportacionEconomica), 0) AS totalAportado
+FROM Festival f
+LEFT JOIN Patrocinio pt ON f.festivalId = pt.festivalId
+GROUP BY f.festivalId;
+
+-- CURSOR: informe de ingresos de los comercios de un recinto
+DELIMITER //
+CREATE OR REPLACE PROCEDURE p_informeIngresosRecinto(IN p_recintoId INT)
+BEGIN
+    DECLARE v_fin BOOLEAN DEFAULT FALSE;
+    DECLARE v_nombre VARCHAR(100);
+    DECLARE v_ingresos DECIMAL(12,2);
+    DECLARE v_total DECIMAL(12,2) DEFAULT 0;
+
+    DECLARE c_comercios CURSOR FOR
+        SELECT c.nombre, COALESCE(SUM(t.importe), 0)
+        FROM Comercio c
+        LEFT JOIN Venta v ON c.comercioId = v.comercioId
+        LEFT JOIN TransaccionCashless t ON v.transaccionId = t.transaccionId
+        WHERE c.recintoId = p_recintoId
+        GROUP BY c.comercioId
+        ORDER BY c.nombre;
+    DECLARE CONTINUE HANDLER FOR NOT FOUND SET v_fin = TRUE;
+
+    CREATE OR REPLACE TEMPORARY TABLE InformeIngresos (
+        comercio VARCHAR(100),
+        ingresos DECIMAL(12,2)
+    );
+
+    OPEN c_comercios;
+    bucle: LOOP
+        FETCH c_comercios INTO v_nombre, v_ingresos;
+        IF v_fin THEN
+            LEAVE bucle;
+        END IF;
+        INSERT INTO InformeIngresos VALUES (v_nombre, v_ingresos);
+        SET v_total = v_total + v_ingresos;
+    END LOOP;
+    CLOSE c_comercios;
+
+    INSERT INTO InformeIngresos VALUES ('TOTAL RECINTO', v_total);
+    SELECT * FROM InformeIngresos;
+    DROP TEMPORARY TABLE InformeIngresos;
+END //
+DELIMITER ;
+
+-- ==========================================================
 -- PRUEBAS DE LAS FUNCIONES Y PROCEDIMIENTOS DE LAURA
 -- ==========================================================
 
@@ -58,3 +156,12 @@ CALL p_programarActuacion(1, 1, 1, '2026-12-11', '20:00:00', '21:30:00');
 -- Prueba 4: Casos de error esperados (descomentar para verificar que saltan los errores)
 -- CALL p_registrarAcceso('PRUEBA01', 1, 'ENTRADA'); -- Debe fallar: Lucía no tiene entrada
 -- CALL p_programarActuacion(1, 1, 2, '2026-12-10', '20:30:00', '21:45:00'); -- Debe fallar: solapamiento con Grupo Horizonte
+
+-- PRUEBAS DE INÉS
+CALL p_informeIngresosRecinto(1);
+
+-- Recarga y compra correctas: Ana gana 10 y gasta 5
+SELECT saldo FROM Asistente WHERE dni = 'DOC002';
+CALL p_registrarRecarga('DOC002', 10.00, 'Bizum');
+CALL p_registrarVenta('DOC002', 1, 5.00);
+SELECT saldo FROM Asistente WHERE dni = 'DOC002';
