@@ -6,6 +6,77 @@
 3. SANTAMARÍA PÉREZ, CLAUDIA
 4. VICENTE JEREZ, BEATRIZ
 
+## 1. Introducción al problema
+
+El sector de los festivales de música ha experimentado un crecimiento exponencial en los últimos años, concentrando a miles de personas en recintos delimitados durante varios días. Al tener una gran demanda, muchos de los usuarios pueden experimentar problemas de organización y masificación. Por otro lado, los organizadores enfrentan grandes retos para gestionar eficientemente una gran cantidad de elementos (artistas, patrocinadores, asistentes, seguridad, etc) en tiempo real. 
+
+En este tipo de eventos podemos identificar diferentes perfiles de usuarios. Por un lado, se encuentran los asistentes al festival, que suelen ser principalmente jóvenes de entre 18 y 35 años interesados en la música y en disfrutar de este tipo de experiencias. Por otro lado, participan los promotores, que se encargan de organizar y coordinar el evento; los patrocinadores, que contribuyen a su financiación y promoción; y los artistas, que ofrecen las actuaciones musicales. Cada uno de estos perfiles tiene necesidades diferentes, por lo que es importante tenerlos en cuenta a la hora de diseñar el sistema de gestión del festival.
+
+Actualmente nos enfrentamos a problemas como la falta de información en tiempo real (como los horarios y las zonas dentro del recinto), la descentralización de la información sobre el evento o largas colas en los accesos por una mala verificación de los asistentes. 
+
+El objetivo de este proyecto es diseñar e implementar una base de datos que unifique toda la información del evento de forma organizada facilitando su acceso para aquellos que los necesiten, según el rol del usuario. De esta forma, por un lado los asistentes podrán acceder a información a tiempo real, consultar entradas, horarios, etc; y los promotores podran usarla en forma de ayuda para organizar y administrar los eventos comprobando en tiempo real el aforo, la disponibilidad de los recintos, etc.
+
+## 2. Glosario de términos
+
+- Autentificación: Proceso mediante el cual el sistema verifica la identidad de un usuario que inicia sesión y le concede los permisos asociados a su rol.
+
+- Check-in: Proceso de validación de la entrada de un asistente y registro de su acceso al recinto del festival.
+
+- Dashboard: Panel de control que permite a los promotores consultar la ocupación de los recintos y las ventas e ingresos por comercio y recinto.
+
+- Frontend: Parte visual del sistema con la que interactúan los usuarios.
+
+- Transacción cashless: Operación que modifica el saldo digital de un asistente. Una recarga aumenta el saldo y un pago lo reduce. Los pagos se realizan mediante la credencial o pulsera del asistente.
+
+## 3. Visión general del sistema
+
+### 3.1. Requisitos generales
+
+#### R.G.01. Gestión centralizada de los eventos y su programación  
+
+Como promotor del festival, quiero gestionar desde una única plataforma toda la información relacionada con los escenarios, los artistas, 
+los horarios de las actuaciones y las diferentes zonas del recinto, para mantener todos los datos organizados y actualizados. 
+De esta forma, podré coordinar mejor la programación del festival, realizar cambios cuando sea necesario 
+y evitar errores y confusiones durante la planificación y el desarrollo del evento.
+
+#### R.G.02. Agilización del acceso (check-in)
+
+Como personal de control y accesos,
+quiero disponer de un sistema de lectura y validación rápida de entradas y credenciales,
+para reducir las colas en la entrada del recinto y agilizar el flujo de asistentes.
+
+#### R.G.03. Consulta de horarios y distribución del recinto
+
+Como asistente del festival, 
+quiero consultar las fechas, los horarios y los escenarios de las actuaciones, junto con las zonas y los comercios del recinto, 
+para organizar mi visita y conocer los establecimientos disponibles.
+
+#### R.G.04. Gestión del saldo y pagos cashless
+
+Como asistente del festival, quiero consultar y recargar mi saldo cashless, pagar mis compras con ese saldo y consultar mi historial de operaciones, para llevar un control de mis movimientos.
+
+Como comerciante, quiero registrar las ventas cashless realizadas en mi comercio, para controlar las operaciones y los ingresos obtenidos.
+
+#### R.G.05. Seguimiento del aforo y de las ventas
+
+Como promotor del festival, quiero consultar el número de asistentes presentes y el aforo máximo de cada recinto, junto con las ventas cashless y los ingresos por comercio y recinto, para supervisar la ocupación y la actividad comercial.
+
+### 3.2. Usuarios del sistema
+
+### PROMOTOR DE LOS FESTIVALES
+
+El promotor se encarga de organizar y gestionar todos los aspectos relacionados con el festival. Entre sus funciones se encuentran la gestión del recinto, el control del aforo, la coordinación de los patrocinadores y la distribución de los diferentes escenarios.
+Además, debe gestionar la participación de los artistas, organizar sus actuaciones y coordinar los horarios para garantizar que el evento se desarrolle de forma ordenada y eficiente.
+
+### ASISTENTES DE LOS FESTIVALES
+
+El asistente consulta la programación del festival, incluyendo los artistas, las fechas, los horarios y los escenarios de las actuaciones. También consulta las zonas y los comercios del recinto, los tipos de entrada, sus precios, su disponibilidad y las zonas autorizadas. Puede registrarse, comprar entradas, recargar su saldo cashless, pagar sus compras con ese saldo y consultar su historial de operaciones.
+
+### PERSONAL DE CONTROL Y ACCESO 
+
+El personal de control y acceso se encarga de verificar las entradas de los asistentes y comprobar que son válidas para acceder al recinto. También registra los movimientos de entrada y salida, permitiendo mantener actualizado el número de asistentes presentes y controlar que no se supere el aforo máximo.
+
+
 
 ## 4. Catálogo de requisitos
 
