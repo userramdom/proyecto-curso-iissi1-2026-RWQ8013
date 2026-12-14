@@ -262,7 +262,9 @@ En nuestro proyecto, los asistentes deben tener al menos 18 años en el momento 
 
 ##### R.N.03. Entrada válida para el festival
 
-La entrada debe ser válida, pertenecer al asistente y corresponder al festival y a la fecha del acceso.
+##### R.N.03. Entrada válida para el festival
+
+Para permitir el acceso al recinto, el sistema comprueba que el asistente tenga registrada una entrada válida que le pertenezca y que corresponda a un festival celebrado en ese recinto y en la fecha del acceso. La entrada debe encontrarse registrada en el sistema y estar marcada como válida.
 
 **Pruebas de aceptación**
 
@@ -465,9 +467,9 @@ Con este escenario comprobamos que las relaciones del diagrama D1 permiten repre
 
 #### Escenario B. Programación del festival
 
-En el festival Bahía Sound (f1), celebrado del 10 al 12 de diciembre de 2026, Grupo Horizonte (a1), un grupo de música pop, realiza dos actuaciones en el escenario Principal (e1), que tiene capacidad para 800 personas.
+En el festival Bahía Sound (f1), celebrado del 10 al 12 de diciembre de 2026, participan dos artistas: Grupo Horizonte (a1), un grupo de música pop, y DJ Marina (a2), artista de música electrónica. Ambos realizan una actuación en el escenario Principal (e1), que tiene capacidad para 800 personas.
 
-La primera actuación (act1) es el 10 de diciembre de 20:00 a 21:30. La segunda (act2) es el 11 de diciembre en el mismo horario.
+La primera actuación (act1), de Grupo Horizonte, se celebra el 10 de diciembre de 20:00 a 21:30. La segunda actuación (act2), de DJ Marina, se celebra ese mismo día de 22:00 a 23:30.
 
 Con este escenario comprobamos las relaciones del diagrama D2: un festival programa varias actuaciones, un escenario puede acoger varias actuaciones y un artista puede actuar más de una vez. Cada actuación está relacionada con un único festival, escenario y artista. Las dos actuaciones no se solapan porque se celebran en días distintos.
 
@@ -819,4 +821,6 @@ A continuación se presenta la trazabilidad entre los elementos del Modelo Conce
 
 ## Referencias
 
-
+- MariaDB Foundation. *Documentación oficial de MariaDB*. https://mariadb.com/kb/en/
+- Material docente de la asignatura Introducción a la Ingeniería del Software y los Sistemas de Información I (IISSI 1).
+- Documentación y materiales de prácticas proporcionados durante el desarrollo de la asignatura.
