@@ -73,7 +73,8 @@ Además, debe gestionar la participación de los artistas, organizar sus actuaci
 El asistente consulta la programación del festival, incluyendo los artistas, las fechas, los horarios y los escenarios de las actuaciones. También consulta las zonas y los comercios del recinto, los tipos de entrada, sus precios, su disponibilidad y las zonas autorizadas. Puede registrarse, comprar entradas, recargar su saldo cashless, pagar sus compras con ese saldo y consultar su historial de operaciones.
 
 ### PERSONAL DE CONTROL Y ACCESO 
-Gestionar las entradas de los asistentes, control de las entradas/salidas del recinto. 
+
+El personal de control y acceso se encarga de verificar las entradas de los asistentes y comprobar que son válidas para acceder al recinto. También registra los movimientos de entrada y salida, permitiendo mantener actualizado el número de asistentes presentes y controlar que no se supere el aforo máximo.
 
 ## 4. Catálogo de requisitos
 
@@ -421,8 +422,7 @@ Como asistente al festival, quiero poder acceder a la plataforma desde diferente
 
 ### 5.1. Diagramas de clases UML
 
-Hemos dividido el diagrame en tres para una comprensión y distribución más sencilla:
-
+Para facilitar su comprensión y organizar la información del sistema, hemos dividido el modelo conceptual en tres diagramas. Cada uno representa un bloque funcional del sistema y sus relaciones principales:
 
 #### DIAGRAMA 1: ESTRUCTURA Y FINANCIACIÓN
 
@@ -460,7 +460,7 @@ Dentro del recinto hay dos zonas: General (z1), con capacidad para 1000 personas
 
 Bebidas del Sur (p1) patrocina el festival con una aportación de 5000 euros (pt1), mientras que Radio Bahía (p2) aporta 2500 euros (pt2).
 
-Con este escenario comprobamos que las relaciones del diagrama D1 permiten representar un recinto con varias zonas, zonas con y sin escenarios y un festival con varios patrocinadores. También podemos distinguir cuánto aporta cada patrocinador al festival. Se cumple el límite de aforo porque no hay asistentes dentro del recinto.
+Con este escenario comprobamos que las relaciones del diagrama D1 permiten representar la estructura del recinto y la organización de sus zonas y escenarios. También podemos representar un festival con varios patrocinadores y diferenciar las aportaciones económicas de cada uno mediante la relación de patrocinio. Además, se comprueba que la ocupación actual del recinto respeta su aforo máximo, ya que no hay asistentes dentro.
 
 **Diagrama de objetos**
 <img width="1724" height="1494" alt="Escenario_Estructura_Financiacion drawio" src="https://github.com/user-attachments/assets/481e74a2-341e-4701-84ee-804083c81357" />
@@ -471,7 +471,7 @@ En el festival Bahía Sound (f1), celebrado del 10 al 12 de diciembre de 2026, p
 
 La primera actuación (act1), de Grupo Horizonte, se celebra el 10 de diciembre de 20:00 a 21:30. La segunda actuación (act2), de DJ Marina, se celebra ese mismo día de 22:00 a 23:30.
 
-Con este escenario comprobamos las relaciones del diagrama D2: un festival programa varias actuaciones, un escenario puede acoger varias actuaciones y un artista puede actuar más de una vez. Cada actuación está relacionada con un único festival, escenario y artista. Las dos actuaciones no se solapan porque se celebran en días distintos.
+Con este escenario comprobamos las relaciones del diagrama D2 y cómo se organiza la programación de un festival. Un mismo artista puede realizar varias actuaciones y un escenario puede acoger distintas actuaciones. Cada actuación queda asociada a un único festival, escenario y artista. Además, podemos comprobar que la programación respeta la organización temporal, ya que las dos actuaciones se celebran en días distintos y no se solapan.
 
 **Diagrama de objetos**
 
@@ -483,7 +483,7 @@ Claudia Santamaría Pérez (as1), de 20 años, tiene la entrada E001 (en1), que 
 
 Claudia tiene registrados dos movimientos en el Recinto Bahía (r1): una entrada a las 18:00 (ra1) y una salida a las 23:00 (ra2), ambas el 10 de diciembre. El momento representado es posterior a su salida y, suponiendo que no hay otros asistentes dentro, el número de asistentes presentes es 0. El aforo máximo del recinto es de 1500 personas.
 
-Con este escenario representamos las relaciones de entradas y accesos del diagrama D3. Podemos identificar a quién pertenece la entrada, su tipo, el festival al que corresponde y la zona que permite visitar. También mostramos que un asistente puede tener varios registros de acceso, cada uno asociado a un recinto. Claudia cumple la edad mínima y su entrada está asignada únicamente a ella.
+Con este escenario comprobamos las relaciones del diagrama D2 y cómo se organiza la programación de un festival. Un mismo artista puede realizar varias actuaciones y un escenario puede acoger distintas actuaciones. Cada actuación queda asociada a un único festival, escenario y artista. Además, podemos comprobar que la programación respeta la organización temporal, ya que las dos actuaciones se celebran en días distintos y no se solapan.
 
 **Diagrama de objetos**
 <img width="1484" height="1498" alt="Escenario_Entradas_Acceso drawio (1) drawio" src="https://github.com/user-attachments/assets/2851c6ed-7174-4a56-a893-a4c26d22e480" />
@@ -495,7 +495,7 @@ Claudia (as1) empieza con un saldo de 0 euros y realiza una recarga de 50 euros 
 
 Después hace dos compras: una de 10 euros a las 20:00 en Bar Principal (c1), registrada como v1, y otra de 15 euros a las 21:00 en Tienda Oficial (c2), registrada como v2. Ambos comercios están en el Recinto Bahía (r1). Tras estos movimientos, Claudia tiene un saldo de 25 euros: 0 + 50 - 10 - 15 = 25.
 
-Con este escenario comprobamos las relaciones de pagos del diagrama D3: una asistente puede realizar recargas y compras, cada compra está asociada a un comercio y un recinto puede tener varios comercios. Las recargas y las ventas son tipos de transacción cashless y tienen fecha, hora e importe.
+Con este escenario comprobamos las relaciones de pagos del diagrama D3. Una asistente puede realizar varias recargas y compras, y cada compra queda asociada al comercio donde se realiza. Además, podemos seguir el saldo disponible después de cada operación: Claudia comienza con 0 euros, aumenta su saldo a 50 euros tras la recarga y, después de realizar las dos compras, termina con 25 euros. De esta forma, se representa el funcionamiento de las transacciones cashless y la relación entre las recargas, las ventas y el saldo del asistente.
 
 **Diagrama de objetos**
 
@@ -504,6 +504,10 @@ Con este escenario comprobamos las relaciones de pagos del diagrama D3: una asis
 ## 6. Matrices de trazabilidad
 
 Dividimos la matriz según los tres diagramas.
+
+Estas matrices permiten comprobar qué elementos del modelo conceptual están relacionados con cada requisito de información y cada regla de negocio. Así podemos identificar qué entidades, asociaciones y restricciones dan respuesta a las necesidades planteadas para el sistema.
+
+En cada matriz se relacionan los requisitos de información y las reglas de negocio con las entidades, asociaciones y restricciones del modelo conceptual que permiten representarlos. Esto facilita comprobar que las necesidades identificadas durante el análisis están contempladas en el diseño del sistema y que no quedan requisitos sin relacionar.
 
 ### 6.1. Estructura y financiación — D1
 
@@ -576,6 +580,8 @@ Dividimos la matriz según los tres diagramas.
 Para pasar del modelo conceptual al relacional, hemos convertido las clases en tablas. Después hemos elegido sus claves y añadido las relaciones entre ellas.
 
 Usamos PK para indicar la clave primaria y FK para indicar la clave ajena.
+
+Las claves ajenas permiten mantener las relaciones entre las tablas y garantizar que los registros estén vinculados con elementos existentes. Por ejemplo, cada entrada está asociada a un asistente y a un tipo de entrada, mientras que cada actuación está relacionada con un festival, un escenario y un artista.
 
 #### Asistente
 
@@ -750,6 +756,7 @@ TransaccionCashless guarda los datos comunes: el identificador, la fecha y hora,
 
 Venta y Recarga usan transaccionId como clave primaria y también como clave ajena a TransaccionCashless. Así, cada venta o recarga debe tener una transacción asociada y no tenemos que repetir los datos comunes en las dos tablas.
 
+Esta transformación permite mantener separados los datos generales de cualquier transacción y los datos específicos de cada tipo de operación. De esta manera, tanto las ventas como las recargas comparten la información de TransaccionCashless, pero cada una conserva sus propios atributos. Además, el uso de transaccionId como clave primaria y ajena permite relacionar correctamente las tablas y evitar duplicar información.
 
 
 ### 8. Matriz de trazabilidad MC/SQL
