@@ -45,9 +45,12 @@ GROUP BY f.festivalId, te.tipoEntradaId;
 -- ==========================================================
 
 -- C5. Historial cashless de cada asistente
+-- El campo saldoActual muestra el saldo actual del asistente,
+-- no el saldo histórico que tenía después de cada operación.
 SELECT a.dni, a.nombre, t.fechaHora,
        IF(v.transaccionId IS NULL, 'RECARGA', 'COMPRA') AS operacion,
-       t.importe, rc.metodoPago, c.nombre AS comercio, a.saldo AS saldoActual
+       t.importe, rc.metodoPago, c.nombre AS comercio,
+       a.saldo AS saldoActual
 FROM TransaccionCashless t
 JOIN Asistente a ON t.dni = a.dni
 LEFT JOIN Venta v ON t.transaccionId = v.transaccionId
@@ -71,7 +74,7 @@ FROM Comercio c
 JOIN Recinto r ON c.recintoId = r.recintoId
 LEFT JOIN Venta v ON c.comercioId = v.comercioId
 LEFT JOIN TransaccionCashless t ON v.transaccionId = t.transaccionId
-GROUP BY c.comercioId
+GROUP BY GROUP BY c.comercioId, c.nombre, c.tipo, r.nombre
 ORDER BY ingresos DESC;
 
 -- C8. Ingresos por recinto
@@ -80,7 +83,7 @@ FROM Recinto r
 LEFT JOIN Comercio c ON r.recintoId = c.recintoId
 LEFT JOIN Venta v ON c.comercioId = v.comercioId
 LEFT JOIN TransaccionCashless t ON v.transaccionId = t.transaccionId
-GROUP BY r.recintoId;
+GROUP BY r.recintoId, r.nombre;
 
 -- C9. Patrocinadores y aportaciones a cada festival
 SELECT f.nombre AS festival, p.nombre AS patrocinador,
@@ -95,7 +98,7 @@ SELECT f.nombre AS festival,
        COALESCE(SUM(pt.aportacionEconomica), 0) AS totalAportado
 FROM Festival f
 LEFT JOIN Patrocinio pt ON f.festivalId = pt.festivalId
-GROUP BY f.festivalId;
+GROUP BY f.festivalId, f.nombre;
 
 -- CURSOR: informe de ingresos de los comercios de un recinto
 DELIMITER //
