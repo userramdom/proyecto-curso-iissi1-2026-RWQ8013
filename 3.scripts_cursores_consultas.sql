@@ -74,7 +74,7 @@ FROM Comercio c
 JOIN Recinto r ON c.recintoId = r.recintoId
 LEFT JOIN Venta v ON c.comercioId = v.comercioId
 LEFT JOIN TransaccionCashless t ON v.transaccionId = t.transaccionId
-GROUP BY GROUP BY c.comercioId, c.nombre, c.tipo, r.nombre
+GROUP BY c.comercioId, c.nombre, c.tipo, r.nombre
 ORDER BY ingresos DESC;
 
 -- C8. Ingresos por recinto
